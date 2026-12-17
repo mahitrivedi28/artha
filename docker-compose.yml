@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: artha
+      POSTGRES_PASSWORD: artha
+      POSTGRES_DB: artha
+    ports:
+      - "5432:5432"
+    volumes:
+      - artha_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artha"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://artha:artha@db:5432/artha
+    ports:
+      - "8000:8000"
+    # Dev-convenience bind mount (live code without rebuilding the image).
+    # Remove this line for a real production deployment — it shadows the
+    # image's own COPY and means you're not actually running what you built.
+    volumes:
+      - ./backend:/app
+      - artha_vault_storage:/app/vault_storage
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  artha_pgdata:
+  artha_vault_storage:
