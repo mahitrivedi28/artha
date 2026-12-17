@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -24,6 +24,7 @@
       <a class="nav-item" href="expenses.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h4M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>Expenses</a>
       <a class="nav-item" href="income.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Income</a>
       <a class="nav-item" href="budget.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Budget</a>
+          <a class="nav-item " href="goals.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12z"/><circle cx="12" cy="12" r="2"/></svg>Goals</a>
     <div class="nav-section-label">Private</div>
       <a class="nav-item" href="diary.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Diary</a>
       <a class="nav-item" href="vault.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Vault</a>
@@ -31,7 +32,7 @@
       <a class="nav-item active" href="settings.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4l.6 3.2a7.6 7.6 0 012.2 1.3l3-1.1 2 3.5-2.4 2.1a7.7 7.7 0 010 2.5l2.4 2.1-2 3.5-3-1.1a7.6 7.6 0 01-2.2 1.3L14 21h-4l-.6-3.2a7.6 7.6 0 01-2.2-1.3l-3 1.1-2-3.5 2.4-2.1a7.7 7.7 0 010-2.5L2.2 8.9l2-3.5 3 1.1a7.6 7.6 0 012.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
   </nav>
   <div class="sidebar-foot">
-    <div class="avatar-sm">Sqaud</div>
+    <div class="avatar-sm">Squad</div>
     <div>
       <div class="foot-name">Sqaud</div>
       <div class="foot-role">Diploma · Sem 5</div>
@@ -58,6 +59,7 @@
   <div class="tabs">
     <button class="tab-item active" onclick="showTab(this,'tabProfile')">Profile</button>
     <button class="tab-item" onclick="showTab(this,'tabSecurity')">Security</button>
+    <button class="tab-item" onclick="showTab(this,'tabReports')">Reports</button>
     <button class="tab-item" onclick="showTab(this,'tabPrefs')">Preferences</button>
     <button class="tab-item" onclick="showTab(this,'tabDanger')">Danger zone</button>
   </div>
@@ -66,8 +68,8 @@
     <div class="panel">
       <div class="panel-title" style="margin-bottom:18px;">Personal details</div>
       <div class="content-grid" style="grid-template-columns:1fr 1fr; margin-bottom:0;">
-        <div class="field"><label>Full name</label><input value="Sqaud"></div>
-        <div class="field"><label>Email</label><input value="sqaud0208@gmail.com" type="email"></div>
+        <div class="field"><label>Full name</label><input value="squad"></div>
+        <div class="field"><label>Email</label><input value="squad@example.com" type="email"></div>
         <div class="field"><label>Occupation</label><input value="Diploma Student — Computer Engineering"></div>
         <div class="field"><label>Monthly income estimate (₹)</label><input value="38000" type="number"></div>
       </div>
@@ -78,7 +80,7 @@
   <div id="tabSecurity" style="display:none;">
     <div class="panel" style="margin-bottom:18px;">
       <div class="panel-title" style="margin-bottom:18px;">Change password</div>
-      <div class="field"><label>Current password</label><input type="password"></div>
+      <div class="field"><label>Current password</label><input type="password" id="curPassInput"></div>
       <div class="field password-field">
         <label>New password</label>
         <input type="password" id="newPassInput" placeholder="At least 8 characters">
@@ -86,21 +88,115 @@
         <div class="strength-meter" id="pwMeter"><div class="strength-bar"></div><div class="strength-bar"></div><div class="strength-bar"></div><div class="strength-bar"></div></div>
         <div class="strength-label" id="pwLabel"></div>
       </div>
-      <div class="field"><label>Confirm new password</label><input type="password"></div>
-      <button class="btn btn-primary" onclick="showToast('Password updated')">Update password</button>
+      <div class="field"><label>Confirm new password</label><input type="password" id="confirmPassInput"></div>
+      <div class="field-error" id="changePwError"></div>
+      <button class="btn btn-primary" id="changePwBtn" onclick="handleChangePassword()">Update password</button>
     </div>
 
     <div class="panel" style="margin-bottom:18px;">
-      <div class="panel-head"><div class="panel-title">Two-factor authentication</div><span class="pill pill-ok">Enabled</span></div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">OTP codes are sent to your registered email whenever you sign in from a new device.</p>
-      <button class="btn btn-ghost" onclick="showToast('2FA disabled','error')">Disable 2FA</button>
+      <div class="panel-head"><div class="panel-title">Two-factor authentication</div><span class="pill" id="totpStatusPill">—</span></div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Use an authenticator app (Google Authenticator, Authy) as a second sign-in factor, independent of email.</p>
+      <div id="totpDisabledPanel">
+        <button class="btn btn-primary" onclick="handleStartTotpSetup()">Set up 2FA</button>
+      </div>
+      <div id="totpEnabledPanel" style="display:none;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="openModal('regenBackupModal')">Regenerate backup codes</button>
+          <button class="btn btn-danger" onclick="openModal('disableTotpModal')">Disable 2FA</button>
+        </div>
+      </div>
+
+      <div id="totpSetupFlow" style="display:none; margin-top:16px; padding-top:16px; border-top:1px dashed var(--card-line);">
+        <p style="font-size:13px; margin-bottom:10px;">Scan this QR code with your authenticator app:</p>
+        <img id="totpQrImg" alt="2FA QR code" style="width:180px; height:180px; border-radius:10px; border:1px solid var(--card-line); margin-bottom:10px;">
+        <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:14px;">Can't scan? Enter this key manually: <span class="mono" id="totpSecretText" style="font-weight:700;"></span></p>
+        <div class="field"><label>Enter the 6-digit code from your app</label><input type="text" id="totpConfirmCode" maxlength="6" placeholder="000000" style="max-width:160px;"></div>
+        <div class="field-error" id="totpConfirmError"></div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-ghost" onclick="document.getElementById('totpSetupFlow').style.display='none'">Cancel</button>
+          <button class="btn btn-primary" id="totpConfirmBtn" onclick="handleConfirmTotp()">Confirm &amp; enable</button>
+        </div>
+      </div>
+
+      <div id="backupCodesReveal" style="display:none; margin-top:16px; padding-top:16px; border-top:1px dashed var(--card-line);">
+        <div class="alert-banner warn"><span>Save these backup codes somewhere safe — each works once if you lose access to your authenticator app. They won't be shown again.</span></div>
+        <div id="backupCodesList" class="mono" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px; margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="panel-head">
+        <div class="panel-title">Active sessions</div>
+        <button class="panel-link" onclick="handleRevokeOtherSessions()">Sign out other sessions</button>
+      </div>
+      <div id="sessionsList"><div style="text-align:center; color:var(--text-muted); padding:16px 0;">Loading…</div></div>
     </div>
 
     <div class="panel">
       <div class="panel-title" style="margin-bottom:6px;">Recent account activity</div>
-      <div class="seclog-row"><div class="seclog-icon" style="background:rgba(47,109,99,0.12);">🖥️</div><div><strong>Sign-in</strong> from Chrome on Windows · Rajkot, IN — 24 Jul, 6:02 PM</div></div>
-      <div class="seclog-row"><div class="seclog-icon" style="background:rgba(184,145,47,0.14);">🔑</div><div><strong>Diary unlocked</strong> — 24 Jul, 9:08 PM</div></div>
-      <div class="seclog-row"><div class="seclog-icon" style="background:rgba(176,80,63,0.12);">⚠️</div><div><strong>Failed login attempt</strong> from unrecognized device — 19 Jul, 2:14 AM</div></div>
+      <div id="auditLogList"><div style="text-align:center; color:var(--text-muted); padding:16px 0;">Loading…</div></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="disableTotpModal">
+    <div class="modal">
+      <div class="modal-head"><div class="modal-title">Disable 2FA</div><button class="modal-close" onclick="closeModal('disableTotpModal')">✕</button></div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Enter your password to confirm.</p>
+      <div class="field"><input type="password" id="disableTotpPassInput" placeholder="Password"></div>
+      <div class="field-error" id="disableTotpError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('disableTotpModal')">Cancel</button>
+        <button class="btn btn-danger" onclick="handleDisableTotp()">Disable 2FA</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="regenBackupModal">
+    <div class="modal">
+      <div class="modal-head"><div class="modal-title">Regenerate backup codes</div><button class="modal-close" onclick="closeModal('regenBackupModal')">✕</button></div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Your old backup codes will stop working. Enter your password to confirm.</p>
+      <div class="field"><input type="password" id="regenBackupPassInput" placeholder="Password"></div>
+      <div class="field-error" id="regenBackupError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('regenBackupModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="handleRegenerateBackupCodes()">Regenerate</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tabReports" style="display:none;">
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="panel-title" style="margin-bottom:14px;">Generate a report</div>
+      <div class="content-grid" style="grid-template-columns:1fr 1fr 1fr; margin-bottom:16px;">
+        <div class="field"><label>Report type</label>
+          <select id="reportType" onchange="toggleReportMonthField()">
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+        <div class="field" id="reportMonthField"><label>Month</label>
+          <select id="reportMonth"></select>
+        </div>
+        <div class="field"><label>Year</label>
+          <select id="reportYear"></select>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="handlePreviewReport()">Preview</button>
+        <button class="btn btn-ghost" onclick="handleDownloadReport('pdf')">Download PDF</button>
+        <button class="btn btn-ghost" onclick="handleDownloadReport('excel')">Download Excel</button>
+        <button class="btn btn-ghost" onclick="handleDownloadReport('csv')">Download CSV</button>
+      </div>
+    </div>
+
+    <div class="panel" id="reportPreviewPanel" style="display:none;">
+      <div class="panel-title" style="margin-bottom:14px;" id="reportPreviewTitle">Preview</div>
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom:18px;">
+        <div class="stat-card"><div class="stat-label">Income</div><div class="stat-value" id="previewIncome">₹0</div></div>
+        <div class="stat-card"><div class="stat-label">Expense</div><div class="stat-value" id="previewExpense">₹0</div></div>
+        <div class="stat-card"><div class="stat-label">Savings</div><div class="stat-value" id="previewSavings">₹0</div></div>
+      </div>
+      <div id="reportPreviewBody"></div>
     </div>
   </div>
 
@@ -118,7 +214,7 @@
   </div>
 
   <div id="tabDanger" style="display:none;">
-    <div class="panel" style="border-color:rgba(176,80,63,0.3);">
+    <div class="panel" style="border-color:rgba(248,113,113,0.3);">
       <div class="panel-title" style="color:var(--terracotta); margin-bottom:10px;">Delete account</div>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">This permanently deletes your expenses, income records, diary entries, and vault documents. This cannot be undone.</p>
       <button class="btn btn-danger" onclick="openModal('deleteAccountModal')">Delete my account</button>
@@ -139,15 +235,300 @@
 
 </main>
 </div>
+<script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script>
 function showTab(btn, id) {
   document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  ['tabProfile','tabSecurity','tabPrefs','tabDanger'].forEach(t => document.getElementById(t).style.display = 'none');
+  ['tabProfile','tabSecurity','tabReports','tabPrefs','tabDanger'].forEach(t => document.getElementById(t).style.display = 'none');
   document.getElementById(id).style.display = 'block';
 }
 initStrengthMeter('newPassInput', 'pwMeter', 'pwLabel');
+
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function populateReportSelectors() {
+  const monthSelect = document.getElementById('reportMonth');
+  const yearSelect = document.getElementById('reportYear');
+  const now = new Date();
+  monthSelect.innerHTML = MONTH_NAMES.map((m, i) => `<option value="${i + 1}" ${i + 1 === now.getMonth() + 1 ? 'selected' : ''}>${m}</option>`).join('');
+  const years = [now.getFullYear(), now.getFullYear() - 1, now.getFullYear() - 2];
+  yearSelect.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+}
+
+function toggleReportMonthField() {
+  document.getElementById('reportMonthField').style.display = document.getElementById('reportType').value === 'monthly' ? 'block' : 'none';
+}
+
+async function handlePreviewReport() {
+  const type = document.getElementById('reportType').value;
+  const year = document.getElementById('reportYear').value;
+  const month = document.getElementById('reportMonth').value;
+  const panel = document.getElementById('reportPreviewPanel');
+  const bodyEl = document.getElementById('reportPreviewBody');
+
+  panel.style.display = 'block';
+  bodyEl.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px 0;">Loading…</div>';
+
+  try {
+    const data = type === 'monthly' ? await api.getMonthlyReportData(year, month) : await api.getYearlyReportData(year);
+    document.getElementById('reportPreviewTitle').textContent = data.period_label;
+    document.getElementById('previewIncome').textContent = formatINR(data.total_income);
+    document.getElementById('previewExpense').textContent = formatINR(data.total_expense);
+    document.getElementById('previewSavings').textContent = formatINR(data.total_savings);
+
+    if (type === 'monthly') {
+      bodyEl.innerHTML = data.transactions.length
+        ? `<table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${
+            data.transactions.map(t => `<tr><td class="mono" style="font-size:12px;">${formatDateShort(t.date)}</td><td>${t.description}</td><td class="txn-cat">${t.category}</td><td style="text-align:right;" class="${Number(t.amount) < 0 ? 'amt-neg' : 'amt-pos'}">${formatINR(Math.abs(t.amount))}</td></tr>`).join('')
+          }</tbody></table>`
+        : '<p style="color:var(--text-muted); font-size:13px; text-align:center; padding:16px 0;">No transactions this month.</p>';
+    } else {
+      bodyEl.innerHTML = `<table><thead><tr><th>Month</th><th style="text-align:right;">Income</th><th style="text-align:right;">Expense</th><th style="text-align:right;">Savings</th></tr></thead><tbody>${
+        data.monthly_breakdown.map(m => `<tr><td>${MONTH_NAMES[m.month - 1]}</td><td style="text-align:right;" class="amt-pos">${formatINR(m.income)}</td><td style="text-align:right;" class="amt-neg">${formatINR(m.expense)}</td><td style="text-align:right;">${formatINR(m.savings)}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+  } catch (err) {
+    bodyEl.innerHTML = `<p style="color:var(--terracotta); font-size:13px; text-align:center; padding:16px 0;">${err.message || 'Could not load report'}</p>`;
+  }
+}
+
+async function handleDownloadReport(format) {
+  const type = document.getElementById('reportType').value;
+  const year = document.getElementById('reportYear').value;
+  const month = type === 'monthly' ? document.getElementById('reportMonth').value : undefined;
+
+  showToast(`Preparing ${format.toUpperCase()}…`);
+  try {
+    const { blob, filename } = await api.downloadReport(format, type, year, month);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    showToast(err.message || 'Could not generate report', 'error');
+  }
+}
+
+let currentUserForSecurity = null;
+
+async function handleChangePassword() {
+  const errorEl = document.getElementById('changePwError');
+  const btn = document.getElementById('changePwBtn');
+  errorEl.style.display = 'none';
+
+  const current = document.getElementById('curPassInput').value;
+  const next = document.getElementById('newPassInput').value;
+  const confirmVal = document.getElementById('confirmPassInput').value;
+
+  if (!current) { errorEl.textContent = 'Enter your current password.'; errorEl.style.display = 'block'; return; }
+  if (next.length < 8) { errorEl.textContent = 'New password must be at least 8 characters.'; errorEl.style.display = 'block'; return; }
+  if (next !== confirmVal) { errorEl.textContent = "New passwords don't match."; errorEl.style.display = 'block'; return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Updating…';
+  try {
+    await api.changePassword(current, next);
+    showToast('Password updated');
+    document.getElementById('curPassInput').value = '';
+    document.getElementById('newPassInput').value = '';
+    document.getElementById('confirmPassInput').value = '';
+    await loadSessions();
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not update password.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Update password';
+  }
+}
+
+function renderTotpStatus(enabled) {
+  const pill = document.getElementById('totpStatusPill');
+  pill.textContent = enabled ? 'Enabled' : 'Not enabled';
+  pill.className = enabled ? 'pill pill-ok' : 'pill pill-warn';
+  document.getElementById('totpDisabledPanel').style.display = enabled ? 'none' : 'block';
+  document.getElementById('totpEnabledPanel').style.display = enabled ? 'block' : 'none';
+}
+
+async function handleStartTotpSetup() {
+  try {
+    const result = await api.setupTotp();
+    document.getElementById('totpQrImg').src = result.qr_code_data_uri;
+    document.getElementById('totpSecretText').textContent = result.secret;
+    document.getElementById('totpConfirmCode').value = '';
+    document.getElementById('totpConfirmError').style.display = 'none';
+    document.getElementById('totpSetupFlow').style.display = 'block';
+  } catch (err) {
+    showToast(err.message || 'Could not start 2FA setup', 'error');
+  }
+}
+
+async function handleConfirmTotp() {
+  const errorEl = document.getElementById('totpConfirmError');
+  const btn = document.getElementById('totpConfirmBtn');
+  errorEl.style.display = 'none';
+  const code = document.getElementById('totpConfirmCode').value.trim();
+
+  if (code.length !== 6) { errorEl.textContent = 'Enter the 6-digit code.'; errorEl.style.display = 'block'; return; }
+
+  btn.disabled = true;
+  try {
+    const result = await api.confirmTotp(code);
+    document.getElementById('totpSetupFlow').style.display = 'none';
+    renderTotpStatus(true);
+    showBackupCodes(result.backup_codes);
+    showToast('Two-factor authentication enabled');
+  } catch (err) {
+    errorEl.textContent = err.message || 'Incorrect code.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function showBackupCodes(codes) {
+  document.getElementById('backupCodesList').innerHTML =
+    codes.map(c => `<div style="background:var(--surface-2); border-radius:6px; padding:6px 10px;">${c}</div>`).join('');
+  document.getElementById('backupCodesReveal').style.display = 'block';
+}
+
+async function handleDisableTotp() {
+  const errorEl = document.getElementById('disableTotpError');
+  errorEl.style.display = 'none';
+  try {
+    await api.disableTotp(document.getElementById('disableTotpPassInput').value);
+    closeModal('disableTotpModal');
+    document.getElementById('disableTotpPassInput').value = '';
+    document.getElementById('backupCodesReveal').style.display = 'none';
+    renderTotpStatus(false);
+    showToast('Two-factor authentication disabled', 'error');
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not disable 2FA.';
+    errorEl.style.display = 'block';
+  }
+}
+
+async function handleRegenerateBackupCodes() {
+  const errorEl = document.getElementById('regenBackupError');
+  errorEl.style.display = 'none';
+  try {
+    const result = await api.regenerateBackupCodes(document.getElementById('regenBackupPassInput').value);
+    closeModal('regenBackupModal');
+    document.getElementById('regenBackupPassInput').value = '';
+    showBackupCodes(result.backup_codes);
+    showToast('New backup codes generated');
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not regenerate backup codes.';
+    errorEl.style.display = 'block';
+  }
+}
+
+function deviceLabelFrom(userAgent) {
+  if (!userAgent) return 'Unknown device';
+  if (/Edg/.test(userAgent)) return 'Edge';
+  if (/Chrome/.test(userAgent)) return 'Chrome';
+  if (/Firefox/.test(userAgent)) return 'Firefox';
+  if (/Safari/.test(userAgent)) return 'Safari';
+  if (/python-httpx|curl|Postman/.test(userAgent)) return 'API client';
+  return userAgent.slice(0, 40);
+}
+
+async function loadSessions() {
+  const container = document.getElementById('sessionsList');
+  try {
+    const sessions = await api.listSessions();
+    if (sessions.length === 0) {
+      container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px 0;">No active sessions.</p>`;
+      return;
+    }
+    container.innerHTML = sessions.map(s => `
+      <div class="seclog-row">
+        <div class="seclog-icon" style="background:${s.is_current ? 'rgba(52,211,153,0.12)' : 'rgba(140,153,166,0.12)'};">${s.is_current ? '🟢' : '🖥️'}</div>
+        <div style="flex:1;">
+          <strong>${deviceLabelFrom(s.user_agent)}</strong>${s.is_current ? ' <span class="pill pill-ok" style="margin-left:6px;">This session</span>' : ''}
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${s.ip_address || 'Unknown IP'} · signed in ${formatDateShort(s.created_at)}</div>
+        </div>
+        ${s.is_current ? '' : `<button class="btn btn-ghost" style="padding:6px 12px; font-size:12px;" onclick="handleRevokeSession('${s.id}')">Sign out</button>`}
+      </div>`).join('');
+  } catch (err) {
+    container.innerHTML = `<p style="font-size:13px; color:var(--terracotta); text-align:center; padding:16px 0;">${err.message || 'Could not load sessions'}</p>`;
+  }
+}
+
+async function handleRevokeSession(id) {
+  try {
+    await api.revokeSession(id);
+    showToast('Session signed out');
+    await loadSessions();
+  } catch (err) {
+    showToast(err.message || 'Could not revoke session', 'error');
+  }
+}
+
+async function handleRevokeOtherSessions() {
+  if (!confirm('Sign out of all other sessions? Only this device will stay signed in.')) return;
+  try {
+    const result = await api.revokeOtherSessions();
+    showToast(`Signed out ${result.revoked_count} other session(s)`);
+    await loadSessions();
+  } catch (err) {
+    showToast(err.message || 'Could not sign out other sessions', 'error');
+  }
+}
+
+const AUDIT_EVENT_ICONS = {
+  login_success: ['🟢', 'rgba(52,211,153,0.12)'], login_failed: ['⚠️', 'rgba(248,113,113,0.12)'],
+  account_locked: ['🔒', 'rgba(248,113,113,0.12)'], password_changed: ['🔑', 'rgba(217,181,100,0.14)'],
+  password_reset_completed: ['🔑', 'rgba(217,181,100,0.14)'], totp_enabled: ['📱', 'rgba(52,211,153,0.12)'],
+  totp_disabled: ['📱', 'rgba(140,153,166,0.12)'], diary_unlocked: ['📖', 'rgba(217,181,100,0.14)'],
+  vault_unlocked: ['🗄️', 'rgba(217,181,100,0.14)'], session_revoked: ['🚪', 'rgba(140,153,166,0.12)'],
+  user_registered: ['✨', 'rgba(52,211,153,0.12)'],
+};
+
+function auditEventLabel(eventType) {
+  return eventType.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+
+async function loadAuditLog() {
+  const container = document.getElementById('auditLogList');
+  try {
+    const entries = await api.getAuditLog();
+    if (entries.length === 0) {
+      container.innerHTML = `<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px 0;">No activity recorded yet.</p>`;
+      return;
+    }
+    container.innerHTML = entries.map(e => {
+      const [icon, bg] = AUDIT_EVENT_ICONS[e.event_type] || ['•', 'rgba(140,153,166,0.12)'];
+      return `<div class="seclog-row">
+        <div class="seclog-icon" style="background:${bg};">${icon}</div>
+        <div><strong>${auditEventLabel(e.event_type)}</strong>${e.ip_address ? ` from ${e.ip_address}` : ''} — ${formatDateShort(e.created_at)}</div>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    container.innerHTML = `<p style="font-size:13px; color:var(--terracotta); text-align:center; padding:16px 0;">${err.message || 'Could not load activity'}</p>`;
+  }
+}
+
+async function initSecurityTab() {
+  try {
+    currentUserForSecurity = (await api.getCurrentUser()).user;
+    renderTotpStatus(currentUserForSecurity.totp_enabled);
+  } catch (err) { /* best-effort */ }
+  await Promise.all([loadSessions(), loadAuditLog()]);
+}
+
+(async function initSettingsPage() {
+  const authed = await requireAuth();
+  if (!authed) return;
+  populateReportSelectors();
+  initSecurityTab();
+})();
 </script>
 </body>
 </html>

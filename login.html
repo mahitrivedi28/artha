@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARTHA</title>
+<title>Sign in — ARTHA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -12,7 +12,7 @@
 <div class="auth-shell">
   <div class="auth-visual">
     <div class="auth-visual-content">
-      <div class="brand"><div class="brand-mark">₹</div><div><div class="brand-name">ARTHA<br><h6>Application for Remittance tracking and handling with AI</h6></div><div class="brand-tag">Finance Ledger</div></div></div>
+      <div class="brand"><div class="brand-mark">₹</div><div><div class="brand-name">ARTHA</div><div class="brand-tag">Finance Ledger</div></div></div>
       <div class="auth-quote">"The best budget isn't the strictest one — it's the one you actually <span>keep</span>."</div>
     </div>
     <div class="auth-stats">
@@ -28,11 +28,11 @@
 
       <div class="lockout-box" id="lockoutBox"></div>
 
-      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com" value="Sqaud0208@gmail.com"></div>
+      <div class="field"><label>Email</label><input type="email" id="loginEmailInput" placeholder="you@example.com"></div>
       <div class="field password-field">
         <label>Password</label>
         <input type="password" id="loginPassInput" placeholder="Enter your password">
-        <button class="password-toggle" onclick="togglePassword('loginPassInput', this)"></br></br>Show</button>
+        <button class="password-toggle" onclick="togglePassword('loginPassInput', this)">Show</button>
       </div>
       <div class="attempts-row" id="attemptsRow">
         <span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span>
@@ -43,7 +43,7 @@
         <a href="forgot-password.html" style="font-size:12.5px; color:var(--teal); font-weight:600; text-decoration:none;">Forgot password?</a>
       </div>
 
-      <button class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn" onclick="handleLoginDemo()">Sign in</button>
+      <button class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn" onclick="handleLogin()">Sign in</button>
 
       <div class="auth-divider">or continue with</div>
       <div class="social-row">
@@ -56,16 +56,72 @@
   </div>
 </div>
 <script src="js/app.js"></script>
+<script src="js/api.js"></script>
 <script>
-function handleLoginDemo() {
-  const pw = document.getElementById('loginPassInput').value;
-  // Demo-only client check so the lockout/attempt UI can be exercised.
-  // Real credential verification must happen server-side over HTTPS.
-  if (pw === 'demo1234') {
-    simulateLoginAttempt(true);
-    setTimeout(() => location.href = 'dashboard.html', 600);
-  } else {
-    simulateLoginAttempt(false);
+let loginLockedUntil = null;
+
+function setAttemptDots(attemptsRemaining, maxAttempts = 5) {
+  const used = maxAttempts - attemptsRemaining;
+  document.querySelectorAll('#attemptsRow .attempt-dot').forEach((dot, i) => {
+    dot.classList.toggle('used', i < used);
+  });
+}
+
+function showLockout(retryAfterSeconds) {
+  loginLockedUntil = Date.now() + retryAfterSeconds * 1000;
+  document.getElementById('loginSubmitBtn').disabled = true;
+  tickLoginLockout();
+}
+
+function tickLoginLockout() {
+  const box = document.getElementById('lockoutBox');
+  const remainingMs = loginLockedUntil - Date.now();
+  if (remainingMs <= 0) {
+    box.classList.remove('show');
+    document.getElementById('loginSubmitBtn').disabled = false;
+    loginLockedUntil = null;
+    return;
+  }
+  const mins = Math.floor(remainingMs / 60000);
+  const secs = Math.floor((remainingMs % 60000) / 1000);
+  box.classList.add('show');
+  box.innerHTML = `🔒 Too many failed attempts. Account locked for <span class="lockout-timer">${mins}:${secs.toString().padStart(2, '0')}</span>.`;
+  setTimeout(tickLoginLockout, 1000);
+}
+
+async function handleLogin() {
+  if (loginLockedUntil && Date.now() < loginLockedUntil) return;
+
+  const email = document.getElementById('loginEmailInput').value.trim();
+  const password = document.getElementById('loginPassInput').value;
+  const btn = document.getElementById('loginSubmitBtn');
+  if (!email || !password) { showToast('Enter your email and password', 'error'); return; }
+
+  btn.disabled = true;
+  const originalLabel = btn.textContent;
+  btn.textContent = 'Signing in…';
+
+  try {
+    await api.loginUser(email, password);
+    showToast('Signed in successfully');
+    setTimeout(() => location.href = 'dashboard.html', 500);
+  } catch (err) {
+    if (err.code === 'ACCOUNT_LOCKED') {
+      setAttemptDots(0);
+      showLockout(err.data.retry_after_seconds || 900);
+    } else if (err.code === 'INVALID_CREDENTIALS') {
+      const remaining = err.data.attempts_remaining ?? null;
+      if (remaining !== null) setAttemptDots(remaining);
+      showToast(remaining !== null ? `Incorrect password — ${remaining} attempt(s) left` : err.message, 'error');
+    } else if (err.code === 'NOT_VERIFIED') {
+      showToast('Please verify your email first', 'error');
+      setTimeout(() => location.href = 'otp-verification.html?email=' + encodeURIComponent(email), 800);
+    } else {
+      showToast(err.message || 'Something went wrong', 'error');
+    }
+  } finally {
+    btn.disabled = (loginLockedUntil && Date.now() < loginLockedUntil);
+    btn.textContent = originalLabel;
   }
 }
 </script>

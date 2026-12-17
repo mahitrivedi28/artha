@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -24,6 +24,7 @@
       <a class="nav-item" href="expenses.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h4M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>Expenses</a>
       <a class="nav-item active" href="income.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Income</a>
       <a class="nav-item" href="budget.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Budget</a>
+          <a class="nav-item " href="goals.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12z"/><circle cx="12" cy="12" r="2"/></svg>Goals</a>
     <div class="nav-section-label">Private</div>
       <a class="nav-item" href="diary.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Diary</a>
       <a class="nav-item" href="vault.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Vault</a>
@@ -31,9 +32,9 @@
       <a class="nav-item" href="settings.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4l.6 3.2a7.6 7.6 0 012.2 1.3l3-1.1 2 3.5-2.4 2.1a7.7 7.7 0 010 2.5l2.4 2.1-2 3.5-3-1.1a7.6 7.6 0 01-2.2 1.3L14 21h-4l-.6-3.2a7.6 7.6 0 01-2.2-1.3l-3 1.1-2-3.5 2.4-2.1a7.7 7.7 0 010-2.5L2.2 8.9l2-3.5 3 1.1a7.6 7.6 0 012.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
   </nav>
   <div class="sidebar-foot">
-    <div class="avatar-sm">Sqaud</div>
+    <div class="avatar-sm">Squad</div>
     <div>
-      <div class="foot-name">Sqaud</div>
+      <div class="foot-name">Squad</div>
       <div class="foot-role">Diploma · Sem 5</div>
     </div>
     <a class="logout-link" href="login.html" title="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></a>
@@ -59,9 +60,9 @@
   </div>
 
   <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
-    <div class="stat-card"><div class="stat-label">Monthly Income</div><div class="stat-value">₹38,000</div><div class="stat-delta up">↑ 2% vs June</div></div>
-    <div class="stat-card"><div class="stat-label">Active Sources</div><div class="stat-value">3</div><div class="stat-delta up">Stipend, freelance, tuition</div></div>
-    <div class="stat-card"><div class="stat-label">Avg. Monthly (6mo)</div><div class="stat-value">₹35,280</div><div class="stat-delta up">Trending up</div></div>
+    <div class="stat-card"><div class="stat-label">Monthly Income</div><div class="stat-value" id="statMonthlyIncome">₹0</div><div class="stat-delta up" id="statIncomeDelta"></div></div>
+    <div class="stat-card"><div class="stat-label">Active Sources</div><div class="stat-value" id="statActiveSources">0</div><div class="stat-delta up" id="statSourceNames"></div></div>
+    <div class="stat-card"><div class="stat-label">Avg. Monthly (6mo)</div><div class="stat-value" id="statAvgMonthly">₹0</div><div class="stat-delta up">6-month average</div></div>
   </div>
 
   <div class="content-grid">
@@ -73,10 +74,8 @@
       <div class="panel-head"><div class="panel-title">Recent income</div></div>
       <table>
         <thead><tr><th>Source</th><th>Date</th><th style="text-align:right;">Amount</th></tr></thead>
-        <tbody>
-          <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(47,109,99,0.12);">💼</div>Freelance</div></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">23 Jul</td><td style="text-align:right;" class="amt-pos">+₹4,500</td></tr>
-          <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(184,145,47,0.14);">🎓</div>IBM SkillsBuild Stipend</div></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">15 Jul</td><td style="text-align:right;" class="amt-pos">+₹8,000</td></tr>
-          <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(108,122,118,0.12);">📖</div>Tuition — 2 students</div></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">05 Jul</td><td style="text-align:right;" class="amt-pos">+₹6,000</td></tr>
+        <tbody id="recentIncomeBody">
+          <tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:24px 0;">Loading…</td></tr>
         </tbody>
       </table>
     </div>
@@ -85,26 +84,154 @@
   <div class="modal-overlay" id="addIncomeModal">
     <div class="modal">
       <div class="modal-head"><div class="modal-title">Add income</div><button class="modal-close" onclick="closeModal('addIncomeModal')">✕</button></div>
-      <div class="field"><label>Amount (₹)</label><input type="number" placeholder="0.00"></div>
-      <div class="field"><label>Source</label><select><option>Freelance</option><option>Stipend</option><option>Tuition</option><option>Family support</option><option>Other</option></select></div>
-      <div class="field"><label>Date</label><input type="date"></div>
+      <div class="field"><label>Amount (₹)</label><input type="number" id="incAmount" min="0.01" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Source</label><select id="incCategory"><option value="">Loading…</option></select></div>
+      <div class="field"><label>Note</label><input type="text" id="incNote" placeholder="Optional"></div>
+      <div class="field"><label>Date</label><input type="date" id="incDate"></div>
+      <div class="field-error" id="incError"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeModal('addIncomeModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="closeModal('addIncomeModal'); showToast('Income added')">Save</button>
+        <button class="btn btn-primary" id="incSaveBtn" onclick="handleAddIncome()">Save</button>
       </div>
     </div>
   </div>
 
 </main>
 </div>
+<script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script>
-new Chart(document.getElementById('incomeBar'), {
-  type: 'bar',
-  data: { labels: ['Stipend','Freelance','Tuition'], datasets: [{ data:[8000,15500,14500], backgroundColor:['#2F6D63','#3FA796','#D9B564'], borderRadius:8 }]},
-  options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
-    scales:{ y:{grid:{color:'#EEE6D2'}, ticks:{font:{family:'JetBrains Mono',size:10.5}, callback:v=>'₹'+v/1000+'k'}}, x:{grid:{display:false}}}}
-});
+Chart.defaults.color = '#8C99A6';
+Chart.defaults.borderColor = 'rgba(52,211,153,0.12)';
+
+let incomeCategories = [];
+let incomeBarChart;
+const BAR_COLORS = ['#34D399','#6EE7B7','#D9B564','#60A5FA','#F87171','#A78BFA'];
+
+async function populateIncomeCategorySelect() {
+  const select = document.getElementById('incCategory');
+  try {
+    incomeCategories = await api.getCategories('income');
+    select.innerHTML = incomeCategories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  } catch (err) {
+    select.innerHTML = '<option value="">Could not load sources</option>';
+  }
+}
+
+function renderIncomeStats(sourceSummary, monthlyTrend) {
+  const thisMonthTotal = sourceSummary.reduce((sum, s) => sum + Number(s.total), 0);
+  document.getElementById('statMonthlyIncome').textContent = formatINR(thisMonthTotal);
+
+  const activeSources = sourceSummary.filter(s => Number(s.total) > 0);
+  document.getElementById('statActiveSources').textContent = String(activeSources.length);
+  document.getElementById('statSourceNames').textContent = activeSources.length
+    ? activeSources.map(s => s.source_name).join(', ')
+    : 'No income logged yet';
+
+  const avg = monthlyTrend.length
+    ? monthlyTrend.reduce((sum, p) => sum + Number(p.total), 0) / monthlyTrend.length
+    : 0;
+  document.getElementById('statAvgMonthly').textContent = formatINR(avg);
+}
+
+function renderIncomeBarChart(sourceSummary) {
+  const ctx = document.getElementById('incomeBar');
+  if (incomeBarChart) incomeBarChart.destroy();
+  if (!sourceSummary || sourceSummary.length === 0 || sourceSummary.every(s => Number(s.total) === 0)) {
+    ctx.parentElement.innerHTML = `<div class="empty-state"><div class="es-icon">💰</div><h3>No income yet</h3><p>Add your first income entry to see the breakdown.</p></div>`;
+    return;
+  }
+  const nonZero = sourceSummary.filter(s => Number(s.total) > 0);
+  incomeBarChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: nonZero.map(s => s.source_name),
+      datasets: [{ data: nonZero.map(s => Number(s.total)), backgroundColor: BAR_COLORS, borderRadius: 8 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: {
+        y: { grid: { color: 'rgba(52,211,153,0.12)' }, ticks: { font: { family: 'JetBrains Mono', size: 10.5 }, callback: v => '₹' + (v / 1000) + 'k' } },
+        x: { grid: { display: false } },
+      },
+    },
+  });
+}
+
+function renderRecentIncome(items) {
+  const body = document.getElementById('recentIncomeBody');
+  if (!items || items.length === 0) {
+    body.innerHTML = `<tr><td colspan="3"><div class="empty-state"><div class="es-icon">💰</div><h3>No income yet</h3><p>Log your first income to see it here.</p></div></td></tr>`;
+    return;
+  }
+  body.innerHTML = items.map(i => `
+    <tr>
+      <td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(52,211,153,0.12);">${i.category ? i.category.icon : '💰'}</div>${i.category ? i.category.name : 'Income'}${i.note ? ' — ' + i.note : ''}</div></td>
+      <td class="mono" style="color:var(--text-muted); font-size:12.5px;">${formatDateShort(i.income_date)}</td>
+      <td style="text-align:right;" class="amt-pos">+${formatINR(i.amount)}</td>
+    </tr>`).join('');
+}
+
+async function handleAddIncome() {
+  const errorEl = document.getElementById('incError');
+  const btn = document.getElementById('incSaveBtn');
+  errorEl.style.display = 'none';
+
+  const amount = document.getElementById('incAmount').value;
+  if (!amount || Number(amount) <= 0) {
+    errorEl.textContent = 'Enter a valid amount.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await api.createIncome({
+      amount,
+      categoryId: document.getElementById('incCategory').value,
+      note: document.getElementById('incNote').value,
+      incomeDate: document.getElementById('incDate').value || new Date().toISOString().slice(0, 10),
+    });
+    closeModal('addIncomeModal');
+    showToast('Income added');
+    document.getElementById('incAmount').value = '';
+    document.getElementById('incNote').value = '';
+    await loadIncomePage();
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not add income.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save';
+  }
+}
+
+async function loadIncomePage() {
+  const today = new Date();
+  const [sourceSummary, monthlyTrend, recentList] = await Promise.all([
+    api.getIncomeSourceSummary(today.getFullYear(), today.getMonth() + 1),
+    api.getIncomeMonthlyTrend(6),
+    api.getIncome({ page: 1, pageSize: 8, sortBy: 'income_date', sortDir: 'desc' }),
+  ]);
+  renderIncomeStats(sourceSummary, monthlyTrend);
+  renderIncomeBarChart(sourceSummary);
+  renderRecentIncome(recentList.items);
+}
+
+(async function init() {
+  const authed = await requireAuth();
+  if (!authed) return;
+
+  document.getElementById('incDate').valueAsDate = new Date();
+  populateIncomeCategorySelect();
+
+  try {
+    await loadIncomePage();
+  } catch (err) {
+    showToast(err.message || 'Could not load income data', 'error');
+  }
+})();
 </script>
 </body>
 </html>

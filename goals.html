@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goals — ARTHA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">₹</div>
+    <div>
+      <div class="brand-name">ARTHA</div>
+      <div class="brand-tag">Finance Ledger</div>
+    </div>
+  </div>
+  <nav class="main-nav">
+      <a class="nav-item" href="dashboard.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a class="nav-item" href="expenses.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h4M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>Expenses</a>
+      <a class="nav-item" href="income.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Income</a>
+      <a class="nav-item" href="budget.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Budget</a>
+      <a class="nav-item active" href="goals.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12z"/><circle cx="12" cy="12" r="2"/></svg>Goals</a>
+    <div class="nav-section-label">Private</div>
+      <a class="nav-item" href="diary.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Diary</a>
+      <a class="nav-item" href="vault.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Vault</a>
+    <div class="nav-section-label">Account</div>
+      <a class="nav-item" href="settings.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4l.6 3.2a7.6 7.6 0 012.2 1.3l3-1.1 2 3.5-2.4 2.1a7.7 7.7 0 010 2.5l2.4 2.1-2 3.5-3-1.1a7.6 7.6 0 01-2.2 1.3L14 21h-4l-.6-3.2a7.6 7.6 0 01-2.2-1.3l-3 1.1-2-3.5 2.4-2.1a7.7 7.7 0 010-2.5L2.2 8.9l2-3.5 3 1.1a7.6 7.6 0 012.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="avatar-sm">Squad</div>
+    <div>
+      <div class="foot-name">Squad</div>
+      <div class="foot-role">Diploma · Sem 5</div>
+    </div>
+    <a class="logout-link" href="login.html" title="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></a>
+  </div>
+</aside>
+<main class="content">
+  <div class="topbar">
+    <div>
+      <div class="page-eyebrow">Smart Savings Planner</div>
+      <div class="page-title">Goals</div>
+      <div class="page-sub">Set a target, and the ledger tells you exactly what to save.</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="icon-btn" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        <span class="dot-badge"></span>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('addGoalModal')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        New goal
+      </button>
+    </div>
+  </div>
+
+  <div id="goalsGrid" class="stat-grid" style="grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));">
+    <div style="text-align:center; color:var(--text-muted); padding:40px 0; grid-column:1/-1;">Loading…</div>
+  </div>
+
+  <!-- Goal detail / analysis modal -->
+  <div class="modal-overlay" id="goalDetailModal">
+    <div class="modal" style="width:460px;">
+      <div class="modal-head">
+        <div class="modal-title" id="gdTitle">Goal</div>
+        <button class="modal-close" onclick="closeModal('goalDetailModal')">✕</button>
+      </div>
+
+      <div class="circular-progress" style="margin-bottom:14px;">
+        <svg width="120" height="120" id="gdCp">
+          <circle cx="60" cy="60" r="50" stroke="#2B3540" stroke-width="9" fill="none"/>
+          <circle class="cp-fill" cx="60" cy="60" r="50" stroke-width="9" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="cp-value"><div class="cp-num" id="gdPct">0%</div><div class="cp-label" id="gdAmt">—</div></div>
+      </div>
+
+      <div class="content-grid" style="grid-template-columns:1fr 1fr 1fr; margin-bottom:14px;">
+        <div class="panel" style="padding:12px; text-align:center;">
+          <div class="stat-label" style="font-size:10px;">Daily</div>
+          <div class="mono" style="font-size:14px; font-weight:700;" id="gdDaily">—</div>
+        </div>
+        <div class="panel" style="padding:12px; text-align:center;">
+          <div class="stat-label" style="font-size:10px;">Weekly</div>
+          <div class="mono" style="font-size:14px; font-weight:700;" id="gdWeekly">—</div>
+        </div>
+        <div class="panel" style="padding:12px; text-align:center;">
+          <div class="stat-label" style="font-size:10px;">Monthly</div>
+          <div class="mono" style="font-size:14px; font-weight:700;" id="gdMonthly">—</div>
+        </div>
+      </div>
+
+      <div id="gdOnTrackBanner"></div>
+
+      <button class="btn btn-gold btn-block" id="gdAiBtn" onclick="handleGetAIPlan()" style="margin-top:10px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline; vertical-align:-2px; margin-right:4px;"><path d="M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg>
+        Get AI suggestion
+      </button>
+      <div id="gdAiResult" style="margin-top:10px;"></div>
+
+      <div class="field" style="margin-top:10px;">
+        <label>Add a contribution (₹)</label>
+        <div style="display:flex; gap:8px;">
+          <input type="number" id="gdContribAmount" min="0.01" step="0.01" placeholder="0.00" style="flex:1;">
+          <button class="btn btn-primary" id="gdContribBtn" onclick="handleContribute()">Add</button>
+        </div>
+        <div class="field-error" id="gdContribError"></div>
+      </div>
+
+      <div class="panel-head" style="margin-top:14px; margin-bottom:8px;">
+        <div class="panel-title" style="font-size:14px;">Contribution history</div>
+      </div>
+      <div id="gdHistory" style="max-height:160px; overflow-y:auto;"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="gdDeleteBtn" onclick="handleDeleteGoal()">Delete goal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New goal modal -->
+  <div class="modal-overlay" id="addGoalModal">
+    <div class="modal">
+      <div class="modal-head"><div class="modal-title">New goal</div><button class="modal-close" onclick="closeModal('addGoalModal')">✕</button></div>
+      <div class="field"><label>What are you saving for?</label>
+        <input type="text" id="goalTitle" placeholder="e.g. Buy a laptop">
+      </div>
+      <div class="field"><label>Icon</label>
+        <select id="goalIcon">
+          <option value="💻">💻 Laptop</option><option value="🏍️">🏍️ Bike</option>
+          <option value="🆘">🆘 Emergency Fund</option><option value="✈️">✈️ Vacation</option>
+          <option value="🏠">🏠 House</option><option value="🎓">🎓 Education</option>
+          <option value="🎯">🎯 Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Target amount (₹)</label><input type="number" id="goalTarget" min="0.01" step="0.01" placeholder="50000"></div>
+      <div class="field"><label>Deadline</label><input type="date" id="goalDeadline"></div>
+      <div class="field-error" id="goalError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('addGoalModal')">Cancel</button>
+        <button class="btn btn-primary" id="goalSaveBtn" onclick="handleCreateGoal()">Create goal</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script>
+let goalsCache = {};
+let currentGoalId = null;
+
+function daysUntil(dateStr) {
+  const diff = Math.ceil((new Date(dateStr) - new Date()) / (1000 * 60 * 60 * 24));
+  return diff;
+}
+
+function renderGoalsGrid(goals) {
+  const grid = document.getElementById('goalsGrid');
+  if (!goals || goals.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <div class="es-icon">🎯</div>
+      <h3>No goals yet</h3>
+      <p>Create your first goal — a laptop, an emergency fund, a trip — and ARTHA will tell you exactly what to save daily, weekly, and monthly.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = goals.map(g => {
+    const days = daysUntil(g.deadline);
+    const statusPill = g.status === 'completed'
+      ? '<span class="pill pill-ok">Completed 🎉</span>'
+      : days < 0 ? '<span class="pill pill-danger">Overdue</span>' : `<span class="pill pill-upi">${days}d left</span>`;
+    const barColor = g.status === 'completed' ? 'var(--teal-light)' : g.progress_percentage >= 75 ? 'var(--teal-light)' : g.progress_percentage >= 40 ? 'var(--brass)' : 'var(--terracotta)';
+    return `
+    <div class="stat-card" style="cursor:pointer; padding-left:26px;" onclick="openGoalDetail('${g.id}')">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+        <div style="font-size:26px;">${g.icon}</div>
+        ${statusPill}
+      </div>
+      <div style="font-family:'Fraunces',serif; font-weight:600; font-size:16px; margin-bottom:6px;">${g.title}</div>
+      <div class="budget-bar-track" style="margin-bottom:8px;"><div class="budget-bar-fill" style="width:${Math.min(g.progress_percentage,100)}%; background:${barColor};"></div></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px;">
+        <span class="mono" style="color:var(--text-muted);">${formatINR(g.current_savings)} / ${formatINR(g.target_amount)}</span>
+        <span class="mono" style="font-weight:700;">${g.progress_percentage}%</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function loadGoals() {
+  const goals = await api.getGoals();
+  goalsCache = Object.fromEntries(goals.map(g => [g.id, g]));
+  renderGoalsGrid(goals);
+}
+
+async function handleCreateGoal() {
+  const errorEl = document.getElementById('goalError');
+  const btn = document.getElementById('goalSaveBtn');
+  errorEl.style.display = 'none';
+
+  const title = document.getElementById('goalTitle').value.trim();
+  const target = document.getElementById('goalTarget').value;
+  const deadline = document.getElementById('goalDeadline').value;
+
+  if (!title || title.length < 2) { errorEl.textContent = 'Give your goal a name.'; errorEl.style.display = 'block'; return; }
+  if (!target || Number(target) <= 0) { errorEl.textContent = 'Enter a valid target amount.'; errorEl.style.display = 'block'; return; }
+  if (!deadline) { errorEl.textContent = 'Pick a deadline.'; errorEl.style.display = 'block'; return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Creating…';
+  try {
+    await api.createGoal({ title, icon: document.getElementById('goalIcon').value, targetAmount: target, deadline });
+    closeModal('addGoalModal');
+    showToast('Goal created');
+    document.getElementById('goalTitle').value = '';
+    document.getElementById('goalTarget').value = '';
+    document.getElementById('goalDeadline').value = '';
+    await loadGoals();
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not create goal.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create goal';
+  }
+}
+
+async function openGoalDetail(id) {
+  currentGoalId = id;
+  const goal = goalsCache[id];
+  document.getElementById('gdTitle').textContent = `${goal.icon} ${goal.title}`;
+  document.getElementById('gdContribError').style.display = 'none';
+  document.getElementById('gdContribAmount').value = '';
+  openModal('goalDetailModal');
+
+  try {
+    const [analysis, history] = await Promise.all([api.getGoalAnalysis(id), api.getGoalContributions(id)]);
+    renderGoalDetail(goal, analysis, history);
+  } catch (err) {
+    showToast(err.message || 'Could not load goal details', 'error');
+  }
+}
+
+function renderGoalDetail(goal, analysis, history) {
+  document.getElementById('gdPct').textContent = `${goal.progress_percentage}%`;
+  document.getElementById('gdAmt').textContent = `${formatINR(goal.current_savings)} / ${formatINR(goal.target_amount)}`;
+  drawCircularProgress('gdCp', Math.min(goal.progress_percentage, 100), goal.progress_percentage >= 75 ? '--teal-light' : goal.progress_percentage >= 40 ? '--brass' : '--terracotta');
+
+  document.getElementById('gdDaily').textContent = formatINR(analysis.required_daily_saving);
+  document.getElementById('gdWeekly').textContent = formatINR(analysis.required_weekly_saving);
+  document.getElementById('gdMonthly').textContent = formatINR(analysis.required_monthly_saving);
+
+  const banner = document.getElementById('gdOnTrackBanner');
+  if (Number(analysis.remaining_amount) <= 0) {
+    banner.innerHTML = `<div class="alert-banner info"><span>🎉 Goal fully funded!</span></div>`;
+  } else if (analysis.on_track) {
+    banner.innerHTML = `<div class="alert-banner info"><span>On pace to finish by ${formatDateShort(analysis.projected_completion_date)} — ahead of your ${formatDateShort(goal.deadline)} deadline.</span></div>`;
+  } else if (analysis.projected_completion_date) {
+    banner.innerHTML = `<div class="alert-banner warn"><span>At your current pace, you'd finish around ${formatDateShort(analysis.projected_completion_date)} — after your ${formatDateShort(goal.deadline)} deadline. Consider increasing contributions.</span></div>`;
+  } else {
+    banner.innerHTML = `<div class="alert-banner warn"><span>No contributions yet — add one to see a projected completion date.</span></div>`;
+  }
+
+  const historyEl = document.getElementById('gdHistory');
+  if (!history || history.length === 0) {
+    historyEl.innerHTML = `<p style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:12px 0;">No contributions yet.</p>`;
+  } else {
+    historyEl.innerHTML = history.slice().reverse().map(c => `
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed var(--card-line); font-size:12.5px;">
+        <span>${formatDateShort(c.contributed_on)}${c.note ? ' — ' + c.note : ''}</span>
+        <span class="amt-pos mono">+${formatINR(c.amount)}</span>
+      </div>`).join('');
+  }
+}
+
+async function handleContribute() {
+  const errorEl = document.getElementById('gdContribError');
+  const btn = document.getElementById('gdContribBtn');
+  errorEl.style.display = 'none';
+
+  const amount = document.getElementById('gdContribAmount').value;
+  if (!amount || Number(amount) <= 0) {
+    errorEl.textContent = 'Enter a valid amount.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  try {
+    const updatedGoal = await api.contributeToGoal(currentGoalId, { amount });
+    goalsCache[currentGoalId] = updatedGoal;
+    showToast('Contribution added');
+    document.getElementById('gdContribAmount').value = '';
+    const [analysis, history] = await Promise.all([
+      api.getGoalAnalysis(currentGoalId), api.getGoalContributions(currentGoalId),
+    ]);
+    renderGoalDetail(updatedGoal, analysis, history);
+    renderGoalsGrid(Object.values(goalsCache));
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not add contribution.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function handleGetAIPlan() {
+  const btn = document.getElementById('gdAiBtn');
+  const resultEl = document.getElementById('gdAiResult');
+  btn.disabled = true;
+  btn.textContent = 'Thinking…';
+  resultEl.innerHTML = '';
+
+  try {
+    const plan = await api.getGoalPlan(currentGoalId);
+    resultEl.innerHTML = `
+      <div class="panel" style="background:var(--ink); color:#EDEAE0; padding:16px;">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;">
+          <span style="font-size:15px;">✨</span>
+          <span style="font-family:'Fraunces',serif; font-weight:600;">AI Strategy</span>
+        </div>
+        <p style="font-size:12.5px; line-height:1.6; margin-bottom:10px;">${plan.goal_strategy}</p>
+        <p style="font-size:12px; color:#A9B3AD; margin-bottom:10px;">${plan.explanation}</p>
+        ${plan.categories_to_reduce.length ? `<p style="font-size:12px; margin-bottom:6px;"><strong>Trim:</strong> ${plan.categories_to_reduce.join(', ')} — could free up ~${formatINR(plan.possible_monthly_savings)}/month</p>` : ''}
+        ${plan.spending_recommendations.map(r => `<div style="font-size:12px; padding:4px 0;">• ${r}</div>`).join('')}
+      </div>`;
+  } catch (err) {
+    if (err.code === 'AI_UNAVAILABLE') {
+      resultEl.innerHTML = `<div class="alert-banner warn"><span>AI suggestions aren't configured on this server yet (needs a Gemini API key). Everything else on this page still works normally.</span></div>`;
+    } else {
+      showToast(err.message || 'Could not get AI suggestion', 'error');
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Get AI suggestion';
+  }
+}
+
+async function handleDeleteGoal() {
+  if (!confirm(`Delete "${goalsCache[currentGoalId].title}"? This removes all its contribution history too.`)) return;
+  try {
+    await api.deleteGoal(currentGoalId);
+    closeModal('goalDetailModal');
+    showToast('Goal deleted', 'error');
+    await loadGoals();
+  } catch (err) {
+    showToast(err.message || 'Could not delete goal', 'error');
+  }
+}
+
+(async function init() {
+  const authed = await requireAuth();
+  if (!authed) return;
+
+  const inThirtyDays = new Date();
+  inThirtyDays.setDate(inThirtyDays.getDate() + 30);
+  document.getElementById('goalDeadline').valueAsDate = inThirtyDays;
+
+  try {
+    await loadGoals();
+  } catch (err) {
+    showToast(err.message || 'Could not load goals', 'error');
+  }
+})();
+</script>
+</body>
+</html>

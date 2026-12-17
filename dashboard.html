@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -24,6 +24,7 @@
       <a class="nav-item" href="expenses.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h4M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>Expenses</a>
       <a class="nav-item" href="income.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Income</a>
       <a class="nav-item" href="budget.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Budget</a>
+          <a class="nav-item " href="goals.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12z"/><circle cx="12" cy="12" r="2"/></svg>Goals</a>
     <div class="nav-section-label">Private</div>
       <a class="nav-item" href="diary.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Diary</a>
       <a class="nav-item" href="vault.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Vault</a>
@@ -31,9 +32,9 @@
       <a class="nav-item" href="settings.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4l.6 3.2a7.6 7.6 0 012.2 1.3l3-1.1 2 3.5-2.4 2.1a7.7 7.7 0 010 2.5l2.4 2.1-2 3.5-3-1.1a7.6 7.6 0 01-2.2 1.3L14 21h-4l-.6-3.2a7.6 7.6 0 01-2.2-1.3l-3 1.1-2-3.5 2.4-2.1a7.7 7.7 0 010-2.5L2.2 8.9l2-3.5 3 1.1a7.6 7.6 0 012.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
   </nav>
   <div class="sidebar-foot">
-    <div class="avatar-sm">Sqaud</div>
+    <div class="avatar-sm">Squad</div>
     <div>
-      <div class="foot-name">Sqaud</div>
+      <div class="foot-name">Squad</div>
       <div class="foot-role">Diploma · Sem 5</div>
     </div>
     <a class="logout-link" href="login.html" title="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></a>
@@ -42,8 +43,8 @@
 <main class="content">
   <div class="topbar">
     <div>
-      <div class="page-eyebrow">Monday, 3 August</div>
-      <div class="page-title">Good Morning, Sqaud</div>
+      <div class="page-eyebrow" id="dashEyebrow">&nbsp;</div>
+      <div class="page-title" id="dashGreeting">Loading…</div>
       <div class="page-sub">Here's where your money stands today.</div>
     </div>
     <div class="topbar-actions">
@@ -63,32 +64,37 @@
     </div>
   </div>
 
-  <div class="alert-banner" id="budgetAlert">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--terracotta); flex-shrink:0;"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-    <span><strong>Food & Dining budget at 92%.</strong> ₹460 left for the rest of this month — 6 days remaining.</span>
-    <button class="close-x" onclick="document.getElementById('budgetAlert').style.display='none'">✕</button>
+  <div id="budgetAlertContainer"></div>
+
+  <div id="demoDataBanner" style="display:none; margin-bottom:18px; border:1px dashed rgba(52,211,153,0.45); background:rgba(52,211,153,0.06); border-radius:14px; padding:18px 20px; align-items:center; gap:16px; flex-wrap:wrap;">
+    <div style="font-size:26px;">🌱</div>
+    <div style="flex:1; min-width:220px;">
+      <div style="font-family:'Fraunces',serif; font-weight:600; font-size:15.5px;">Your ledger is empty</div>
+      <div style="color:var(--text-muted); font-size:12.5px; margin-top:3px;">Add your first expense, or load 6 months of sample data to see every chart, budget and goal come alive.</div>
+    </div>
+    <button class="btn btn-primary" id="demoSeedBtn" onclick="handleSeedDemo()">Load demo data</button>
   </div>
 
   <div class="stat-grid">
     <div class="stat-card">
       <div class="stat-label">Today's Expense</div>
-      <div class="stat-value">₹840</div>
-      <div class="stat-delta down">↑ 12% vs yesterday</div>
+      <div class="stat-value" id="statToday">₹0</div>
+      <div class="stat-delta up" id="statTodayDelta"></div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Monthly Expense</div>
-      <div class="stat-value">₹24,180</div>
-      <div class="stat-delta up">↓ 8% vs last month</div>
+      <div class="stat-value" id="statMonthlyExpense">₹0</div>
+      <div class="stat-delta up" id="statExpenseDelta"></div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Income (July)</div>
-      <div class="stat-value">₹38,000</div>
-      <div class="stat-delta up">On schedule</div>
+      <div class="stat-label">Income (<span id="statIncomeMonthLabel"></span>)</div>
+      <div class="stat-value" id="statIncome">₹0</div>
+      <div class="stat-delta up">This month</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Savings</div>
-      <div class="stat-value">₹13,820</div>
-      <div class="stat-delta up">36% of income</div>
+      <div class="stat-value" id="statSavings">₹0</div>
+      <div class="stat-delta up" id="statSavingsPct"></div>
     </div>
   </div>
 
@@ -109,20 +115,30 @@
     </div>
   </div>
 
-  <div class="panel" style="margin-bottom:18px;" id="notifications">
-    <div class="panel-head">
-      <div class="panel-title">Recent transactions</div>
-      <a class="panel-link" href="expenses.html">View all</a>
+  <div class="content-grid" style="grid-template-columns: 1fr 1.6fr; margin-bottom:18px;">
+    <div class="panel" style="text-align:center;">
+      <div class="panel-title" style="margin-bottom:14px;">Financial Health Score</div>
+      <div class="circular-progress">
+        <svg width="120" height="120" id="healthCp">
+          <circle cx="60" cy="60" r="50" stroke="#2B3540" stroke-width="9" fill="none"/>
+          <circle class="cp-fill" cx="60" cy="60" r="50" stroke-width="9" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="cp-value"><div class="cp-num" id="healthGrade">—</div><div class="cp-label" id="healthScoreLabel">Loading…</div></div>
+      </div>
+      <div id="healthComponents" style="text-align:left; margin-top:16px; font-size:12px;"></div>
     </div>
-    <table>
-      <thead><tr><th>Merchant</th><th>Category</th><th>Method</th><th>Date</th><th style="text-align:right;">Amount</th></tr></thead>
-      <tbody>
-        <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(176,80,63,0.12);">🍔</div>Swiggy</div></td><td class="txn-cat">Food & Dining</td><td><span class="pill pill-upi">UPI · PhonePe</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">24 Jul</td><td style="text-align:right;" class="amt-neg">−₹340</td></tr>
-        <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(47,109,99,0.12);">💼</div>Freelance — Logo Design</div></td><td class="txn-cat">Income</td><td><span class="pill pill-upi">UPI · Google Pay</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">23 Jul</td><td style="text-align:right;" class="amt-pos">+₹4,500</td></tr>
-        <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(184,145,47,0.14);">🚌</div>Rajkot City Bus Pass</div></td><td class="txn-cat">Transport</td><td><span class="pill pill-cash">Cash</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">22 Jul</td><td style="text-align:right;" class="amt-neg">−₹600</td></tr>
-        <tr><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(108,122,118,0.12);">📚</div>Amazon — Reference Books</div></td><td class="txn-cat">Education</td><td><span class="pill pill-card">Debit Card</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">21 Jul</td><td style="text-align:right;" class="amt-neg">−₹1,240</td></tr>
-      </tbody>
-    </table>
+    <div class="panel" id="notifications">
+      <div class="panel-head">
+        <div class="panel-title">Recent transactions</div>
+        <a class="panel-link" href="expenses.html">View all</a>
+      </div>
+      <table>
+        <thead><tr><th>Merchant</th><th>Category</th><th>Method</th><th>Date</th><th style="text-align:right;">Amount</th></tr></thead>
+        <tbody id="recentTxnBody">
+          <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:24px 0;">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <div class="secure-grid">
@@ -143,13 +159,21 @@
   <div class="modal-overlay" id="addExpenseModal">
     <div class="modal">
       <div class="modal-head"><div class="modal-title">Add expense</div><button class="modal-close" onclick="closeModal('addExpenseModal')">✕</button></div>
-      <div class="field"><label>Amount (₹)</label><input type="number" placeholder="0.00"></div>
-      <div class="field"><label>Category</label><select><option>Food & Dining</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Bills</option></select></div>
-      <div class="field"><label>Payment method</label><select><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option></select></div>
-      <div class="field"><label>Date</label><input type="date"></div>
+      <div class="field"><label>Amount (₹)</label><input type="number" id="expAmount" min="0.01" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Category</label><select id="expCategory"><option value="">Loading…</option></select></div>
+      <div class="field"><label>Merchant</label><input type="text" id="expMerchant" placeholder="e.g. Swiggy"></div>
+      <div class="field"><label>Payment method</label>
+        <select id="expPaymentMethod">
+          <option value="upi">UPI</option><option value="cash">Cash</option>
+          <option value="debit_card">Debit Card</option><option value="credit_card">Credit Card</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Date</label><input type="date" id="expDate"></div>
+      <div class="field-error" id="expError"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeModal('addExpenseModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="closeModal('addExpenseModal'); showToast('Expense added')">Save</button>
+        <button class="btn btn-primary" id="expSaveBtn" onclick="handleAddExpense()">Save</button>
       </div>
     </div>
   </div>
@@ -160,27 +184,247 @@
 
 </main>
 </div>
+<script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script>
-new Chart(document.getElementById('lineChart'), {
-  type: 'line',
-  data: { labels: ['Feb','Mar','Apr','May','Jun','Jul'],
-    datasets: [
-      { label: 'Income', data: [32000,34500,33000,36000,37200,38000], borderColor:'#2F6D63', backgroundColor:'rgba(47,109,99,0.08)', tension:.35, fill:true, pointRadius:3 },
-      { label: 'Expense', data: [21000,25400,23800,26200,26400,24180], borderColor:'#B0503F', backgroundColor:'rgba(176,80,63,0.06)', tension:.35, fill:true, pointRadius:3 }
-    ]},
-  options: { responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{ position:'bottom', labels:{ usePointStyle:true, font:{family:'Inter',size:12}}}},
-    scales:{ y:{ grid:{color:'#EEE6D2'}, ticks:{font:{family:'JetBrains Mono',size:10.5}, callback:v=>'₹'+v/1000+'k'}}, x:{grid:{display:false}, ticks:{font:{family:'Inter',size:12}}}}
+if (window.Chart) {
+  Chart.defaults.color = '#8C99A6';
+  Chart.defaults.borderColor = 'rgba(52,211,153,0.12)';
+}
+
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let lineChart, pieChart;
+let expenseCategories = [];
+
+function greetingForHour(h) {
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function renderStats(d) {
+  document.getElementById('statToday').textContent = formatINR(d.today_expense);
+  document.getElementById('statMonthlyExpense').textContent = formatINR(d.monthly_expense);
+  document.getElementById('statIncome').textContent = formatINR(d.monthly_income);
+  document.getElementById('statIncomeMonthLabel').textContent = MONTH_NAMES[d.month - 1];
+  document.getElementById('statSavings').textContent = formatINR(d.monthly_savings);
+  const savingsPct = d.monthly_income > 0 ? Math.round((d.monthly_savings / d.monthly_income) * 100) : 0;
+  document.getElementById('statSavingsPct').textContent = d.monthly_income > 0 ? `${savingsPct}% of income` : 'No income logged yet';
+}
+
+function renderBudgetAlerts(alerts) {
+  const container = document.getElementById('budgetAlertContainer');
+  container.innerHTML = '';
+  (alerts || []).forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'alert-banner';
+    div.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--terracotta); flex-shrink:0;"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      <span>${a.message || 'Budget alert'}</span>
+      <button class="close-x">✕</button>`;
+    div.querySelector('.close-x').onclick = () => div.remove();
+    container.appendChild(div);
+  });
+}
+
+function renderRecentTransactions(items) {
+  const body = document.getElementById('recentTxnBody');
+  if (!items || items.length === 0) {
+    body.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="es-icon">🧾</div><h3>No transactions yet</h3><p>Add your first expense or income to see it here.</p></div></td></tr>`;
+    return;
   }
-});
-new Chart(document.getElementById('pieChart'), {
-  type: 'doughnut',
-  data: { labels: ['Food & Dining','Transport','Education','Bills','Shopping'],
-    datasets: [{ data:[7200,3100,5400,4600,3880], backgroundColor:['#B0503F','#D9B564','#2F6D63','#6C7A76','#3FA796'], borderWidth:3, borderColor:'#FBF8F0'}]},
-  options: { responsive:true, maintainAspectRatio:false, cutout:'62%',
-    plugins:{ legend:{ position:'bottom', labels:{usePointStyle:true, font:{family:'Inter',size:11.5}, boxWidth:8}}}}
-});
+  body.innerHTML = items.map(t => {
+    const isExpense = t.kind === 'expense';
+    const bg = isExpense ? 'rgba(248,113,113,0.12)' : 'rgba(52,211,153,0.12)';
+    const methodCell = isExpense
+      ? `<span class="pill pill-upi">${(t.payment_method || 'other').replace('_',' ')}</span>`
+      : `<span class="pill pill-ok">Income</span>`;
+    const amtClass = isExpense ? 'amt-neg' : 'amt-pos';
+    const sign = isExpense ? '−' : '+';
+    return `<tr>
+      <td><div class="txn-merchant"><div class="txn-icon" style="background:${bg};">${t.icon || (isExpense ? '💸' : '💰')}</div>${t.label}</div></td>
+      <td class="txn-cat">${t.category_name || (isExpense ? 'Uncategorized' : 'Income')}</td>
+      <td>${methodCell}</td>
+      <td class="mono" style="color:var(--text-muted); font-size:12.5px;">${formatDateShort(t.date)}</td>
+      <td style="text-align:right;" class="${amtClass}">${sign}${formatINR(t.amount)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderCategoryPie(breakdown) {
+  if (!window.Chart) return; // chart lib missing (offline) — numbers/table still render
+  const ctx = document.getElementById('pieChart');
+  if (pieChart) pieChart.destroy();
+  if (!breakdown || breakdown.length === 0) {
+    ctx.parentElement.innerHTML = `<div class="empty-state"><div class="es-icon">📊</div><h3>No expenses yet</h3><p>Category breakdown appears once you log an expense.</p></div>`;
+    return;
+  }
+  pieChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: breakdown.map(b => b.category_name),
+      datasets: [{
+        data: breakdown.map(b => Number(b.total)),
+        backgroundColor: ['#F87171','#D9B564','#34D399','#94A3B8','#6EE7B7','#60A5FA','#FB923C','#A78BFA'],
+        borderWidth: 3, borderColor: '#161D24',
+      }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { family: 'Inter', size: 11.5 }, boxWidth: 8 } } },
+    },
+  });
+}
+
+function renderTrendLine(incomeTrend, expenseTrend) {
+  if (!window.Chart) return; // chart lib missing (offline) — numbers/table still render
+  const ctx = document.getElementById('lineChart');
+  if (lineChart) lineChart.destroy();
+  const labels = expenseTrend.map(p => `${MONTH_NAMES[p.month - 1]}`);
+  lineChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Income', data: incomeTrend.map(p => Number(p.total)), borderColor: '#34D399', backgroundColor: 'rgba(52,211,153,0.08)', tension: .35, fill: true, pointRadius: 3 },
+        { label: 'Expense', data: expenseTrend.map(p => Number(p.total)), borderColor: '#F87171', backgroundColor: 'rgba(248,113,113,0.06)', tension: .35, fill: true, pointRadius: 3 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { family: 'Inter', size: 12 } } } },
+      scales: {
+        y: { grid: { color: 'rgba(52,211,153,0.12)' }, ticks: { font: { family: 'JetBrains Mono', size: 10.5 }, callback: v => '₹' + (v / 1000) + 'k' } },
+        x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 12 } } },
+      },
+    },
+  });
+}
+
+async function populateExpenseCategorySelect() {
+  const select = document.getElementById('expCategory');
+  try {
+    expenseCategories = await api.getCategories('expense');
+    select.innerHTML = expenseCategories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  } catch (err) {
+    select.innerHTML = '<option value="">Could not load categories</option>';
+  }
+}
+
+async function handleAddExpense() {
+  const errorEl = document.getElementById('expError');
+  const btn = document.getElementById('expSaveBtn');
+  errorEl.style.display = 'none';
+
+  const amount = document.getElementById('expAmount').value;
+  const categoryId = document.getElementById('expCategory').value;
+  const merchant = document.getElementById('expMerchant').value;
+  const paymentMethod = document.getElementById('expPaymentMethod').value;
+  const expenseDate = document.getElementById('expDate').value || new Date().toISOString().slice(0, 10);
+
+  if (!amount || Number(amount) <= 0) {
+    errorEl.textContent = 'Enter a valid amount.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await api.createExpense({ amount, categoryId, merchant, paymentMethod, expenseDate });
+    closeModal('addExpenseModal');
+    showToast('Expense added');
+    document.getElementById('expAmount').value = '';
+    document.getElementById('expMerchant').value = '';
+    await loadDashboard();
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not add expense.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save';
+  }
+}
+
+function renderHealthScore(hs) {
+  document.getElementById('healthGrade').textContent = hs.grade;
+  document.getElementById('healthScoreLabel').textContent = `${hs.score} / 100`;
+  const colorVar = hs.score >= 70 ? '--teal-light' : hs.score >= 50 ? '--brass' : '--terracotta';
+  drawCircularProgress('healthCp', hs.score, colorVar);
+
+  const labels = {
+    savings_rate: 'Savings Rate', budget_discipline: 'Budget Discipline',
+    goal_progress: 'Goal Progress', expense_control: 'Expense Control', income_stability: 'Income Stability',
+  };
+  const container = document.getElementById('healthComponents');
+  container.innerHTML = Object.entries(hs.components).map(([key, c]) => `
+    <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed var(--card-line);">
+      <span style="color:var(--text-muted);">${labels[key] || key}</span>
+      <span class="mono" style="font-weight:700;">${c.score}</span>
+    </div>`).join('');
+}
+
+async function handleSeedDemo() {
+  const btn = document.getElementById('demoSeedBtn');
+  if (!confirm('Load 6 months of sample data? This replaces any expenses, incomes, budgets and goals already saved for this account.')) return;
+  btn.disabled = true;
+  btn.textContent = 'Loading demo data…';
+  try {
+    const result = await api.seedDemoData();
+    showToast(result && result.expenses ? `Demo data ready — ${result.expenses} expenses added` : 'Demo data loaded');
+    const banner = document.getElementById('demoDataBanner');
+    if (banner) banner.style.display = 'none';
+    await loadDashboard();
+  } catch (err) {
+    showToast(err.message || 'Could not load demo data', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Load demo data';
+  }
+}
+
+async function loadDashboard() {
+  const [dashboardData, incomeTrend, expenseTrend] = await Promise.all([
+    api.getDashboard(),
+    api.getIncomeMonthlyTrend(6),
+    api.getExpenseMonthlyTrend(6),
+  ]);
+  renderStats(dashboardData);
+  renderBudgetAlerts(dashboardData.budget_alerts);
+  renderRecentTransactions(dashboardData.recent_transactions);
+  renderCategoryPie(dashboardData.category_breakdown);
+  renderTrendLine(incomeTrend, expenseTrend);
+  if (dashboardData.financial_health_score) renderHealthScore(dashboardData.financial_health_score);
+
+  const isEmpty = (!dashboardData.recent_transactions || dashboardData.recent_transactions.length === 0)
+    && Number(dashboardData.monthly_income) === 0
+    && Number(dashboardData.monthly_expense) === 0;
+  const banner = document.getElementById('demoDataBanner');
+  if (banner) banner.style.display = isEmpty ? 'flex' : 'none';
+}
+
+(async function init() {
+  const authed = await requireAuth();
+  if (!authed) return;
+
+  document.getElementById('expDate').valueAsDate = new Date();
+  document.getElementById('dashEyebrow').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  try {
+    const me = await api.getCurrentUser();
+    const firstName = (me.user.full_name || '').split(' ')[0] || 'there';
+    document.getElementById('dashGreeting').textContent = `${greetingForHour(new Date().getHours())}, ${firstName}`;
+  } catch (err) {
+    document.getElementById('dashGreeting').textContent = 'Welcome back';
+  }
+
+  populateExpenseCategorySelect();
+
+  try {
+    await loadDashboard();
+  } catch (err) {
+    showToast(err.message || 'Could not load dashboard', 'error');
+  }
+})();
 </script>
 </body>
 </html>

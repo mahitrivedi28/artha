@@ -12,7 +12,7 @@
 <div class="auth-shell">
   <div class="auth-visual">
     <div class="auth-visual-content">
-      <div class="brand"><div class="brand-mark">₹</div><div><div class="brand-name">ARTHA<br><h6>Application for Remittance tracking and handling with AI</h6></div><div class="brand-tag">Finance Ledger</div></div></div>
+      <div class="brand"><div class="brand-mark">₹</div><div><div class="brand-name">ARTHA</div><div class="brand-tag">Finance Ledger</div></div></div>
       <div class="auth-quote">"The best budget isn't the strictest one — it's the one you actually <span>keep</span>."</div>
     </div>
     <div class="auth-stats">
@@ -26,8 +26,8 @@
       <div class="auth-title">Create your account</div>
       <div class="auth-sub">Start building your ledger in minutes.</div>
 
-      <div class="field"><label>Full name</label><input placeholder="Sqaud"></div>
-      <div class="field"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Full name</label><input id="regNameInput" placeholder="Squad"></div>
+      <div class="field"><label>Email</label><input type="email" id="regEmailInput" placeholder="you@example.com"></div>
       <div class="field password-field">
         <label>Password</label>
         <input type="password" id="regPassInput" placeholder="At least 8 characters">
@@ -36,11 +36,11 @@
         <div class="strength-label" id="regPwLabel"></div>
         <div class="field-hint">Use 8+ characters with a mix of cases, numbers, and symbols.</div>
       </div>
-      <div class="field"><label>Confirm password</label><input type="password" placeholder="Re-enter password"></div>
+      <div class="field"><label>Confirm password</label><input type="password" id="regConfirmInput" placeholder="Re-enter password"></div>
 
-      <label class="check-row" style="margin-bottom:20px;"><input type="checkbox"> I agree to the Terms and Privacy Policy</label>
+      <label class="check-row" style="margin-bottom:20px;"><input type="checkbox" id="regTermsCheck"> I agree to the Terms and Privacy Policy</label>
 
-      <button class="btn btn-primary btn-block btn-lg" onclick="location.href='otp-verification.html'">Create account</button>
+      <button class="btn btn-primary btn-block btn-lg" id="regSubmitBtn" onclick="handleRegister()">Create account</button>
 
       <div class="auth-divider">or continue with</div>
       <div class="social-row"><button class="social-btn">Google</button><button class="social-btn">GitHub</button></div>
@@ -50,6 +50,41 @@
   </div>
 </div>
 <script src="js/app.js"></script>
-<script>initStrengthMeter('regPassInput','regPwMeter','regPwLabel');</script>
+<script src="js/api.js"></script>
+<script>
+initStrengthMeter('regPassInput','regPwMeter','regPwLabel');
+
+async function handleRegister() {
+  const fullName = document.getElementById('regNameInput').value.trim();
+  const email = document.getElementById('regEmailInput').value.trim();
+  const password = document.getElementById('regPassInput').value;
+  const confirm = document.getElementById('regConfirmInput').value;
+  const agreed = document.getElementById('regTermsCheck').checked;
+  const btn = document.getElementById('regSubmitBtn');
+
+  if (!fullName || !email || !password) { showToast('Fill in all fields', 'error'); return; }
+  if (password !== confirm) { showToast('Passwords do not match', 'error'); return; }
+  if (!agreed) { showToast('Please agree to the Terms and Privacy Policy', 'error'); return; }
+
+  btn.disabled = true;
+  const original = btn.textContent;
+  btn.textContent = 'Creating account…';
+  try {
+    await api.registerUser({ fullName, email, password });
+    showToast('Account created — check your email for a code');
+    setTimeout(() => location.href = 'otp-verification.html?email=' + encodeURIComponent(email), 500);
+  } catch (err) {
+    if (err.code === 'EMAIL_ALREADY_REGISTERED') {
+      showToast('An account with this email already exists', 'error');
+    } else if (err.status === 422) {
+      showToast('Check your details — ' + err.message, 'error');
+    } else {
+      showToast(err.message || 'Something went wrong', 'error');
+    }
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+}
+</script>
 </body>
 </html>

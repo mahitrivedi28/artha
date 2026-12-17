@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -24,6 +24,7 @@
       <a class="nav-item active" href="expenses.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 15h4M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/></svg>Expenses</a>
       <a class="nav-item" href="income.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Income</a>
       <a class="nav-item" href="budget.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Budget</a>
+          <a class="nav-item " href="goals.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6a6 6 0 100 12 6 6 0 000-12z"/><circle cx="12" cy="12" r="2"/></svg>Goals</a>
     <div class="nav-section-label">Private</div>
       <a class="nav-item" href="diary.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Diary</a>
       <a class="nav-item" href="vault.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Vault</a>
@@ -31,9 +32,9 @@
       <a class="nav-item" href="settings.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4l.6 3.2a7.6 7.6 0 012.2 1.3l3-1.1 2 3.5-2.4 2.1a7.7 7.7 0 010 2.5l2.4 2.1-2 3.5-3-1.1a7.6 7.6 0 01-2.2 1.3L14 21h-4l-.6-3.2a7.6 7.6 0 01-2.2-1.3l-3 1.1-2-3.5 2.4-2.1a7.7 7.7 0 010-2.5L2.2 8.9l2-3.5 3 1.1a7.6 7.6 0 012.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
   </nav>
   <div class="sidebar-foot">
-    <div class="avatar-sm">Sqaud</div>
+    <div class="avatar-sm">Squad</div>
     <div>
-      <div class="foot-name">Sqaud</div>
+      <div class="foot-name">Squad</div>
       <div class="foot-role">Diploma · Sem 5</div>
     </div>
     <a class="logout-link" href="login.html" title="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></a>
@@ -61,33 +62,33 @@
   <div class="toolbar">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input type="text" placeholder="Search transactions, merchants...">
+      <input type="text" id="searchInput" placeholder="Search transactions, merchants...">
     </div>
-    <select class="select-chip"><option>All categories</option><option>Food & Dining</option><option>Transport</option><option>Education</option><option>Bills</option><option>Shopping</option></select>
-    <select class="select-chip"><option>This month</option><option>Last month</option><option>Last 3 months</option><option>Custom range</option></select>
-    <select class="select-chip"><option>All methods</option><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option></select>
+    <select class="select-chip" id="filterCategory"><option value="">All categories</option></select>
+    <select class="select-chip" id="filterRange">
+      <option value="this_month">This month</option>
+      <option value="last_month">Last month</option>
+      <option value="last_3_months">Last 3 months</option>
+      <option value="all">All time</option>
+    </select>
+    <select class="select-chip" id="filterMethod">
+      <option value="">All methods</option>
+      <option value="upi">UPI</option><option value="cash">Cash</option>
+      <option value="debit_card">Debit Card</option><option value="credit_card">Credit Card</option>
+      <option value="other">Other</option>
+    </select>
   </div>
 
   <div class="panel">
     <table>
       <thead><tr><th>Merchant</th><th>Category</th><th>Method</th><th>Date</th><th style="text-align:right;">Amount</th></tr></thead>
-      <tbody>
-        <tr class="clickable" onclick="openModal('expenseDetail')"><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(176,80,63,0.12);">🍔</div>Swiggy</div></td><td class="txn-cat">Food & Dining</td><td><span class="pill pill-upi">UPI · PhonePe</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">24 Jul</td><td style="text-align:right;" class="amt-neg">−₹340</td></tr>
-        <tr class="clickable" onclick="openModal('expenseDetail')"><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(184,145,47,0.14);">🚌</div>Rajkot City Bus Pass</div></td><td class="txn-cat">Transport</td><td><span class="pill pill-cash">Cash</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">22 Jul</td><td style="text-align:right;" class="amt-neg">−₹600</td></tr>
-        <tr class="clickable" onclick="openModal('expenseDetail')"><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(108,122,118,0.12);">📚</div>Amazon — Reference Books</div></td><td class="txn-cat">Education</td><td><span class="pill pill-card">Debit Card</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">21 Jul</td><td style="text-align:right;" class="amt-neg">−₹1,240</td></tr>
-        <tr class="clickable" onclick="openModal('expenseDetail')"><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(176,80,63,0.12);">☕</div>Chai Point</div></td><td class="txn-cat">Food & Dining</td><td><span class="pill pill-upi">UPI · Paytm</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">21 Jul</td><td style="text-align:right;" class="amt-neg">−₹90</td></tr>
-        <tr class="clickable" onclick="openModal('expenseDetail')"><td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(184,145,47,0.14);">📱</div>Airtel Recharge</div></td><td class="txn-cat">Bills</td><td><span class="pill pill-upi">UPI · Google Pay</span></td><td class="mono" style="color:var(--text-muted); font-size:12.5px;">19 Jul</td><td style="text-align:right;" class="amt-neg">−₹399</td></tr>
+      <tbody id="expenseTableBody">
+        <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:24px 0;">Loading…</td></tr>
       </tbody>
     </table>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px;">
-      <span style="font-size:12.5px; color:var(--text-muted);">Showing 5 of 47 transactions</span>
-      <div style="display:flex; gap:6px;">
-        <button class="btn btn-ghost" style="padding:7px 12px;">Prev</button>
-        <button class="btn btn-primary" style="padding:7px 12px;">1</button>
-        <button class="btn btn-ghost" style="padding:7px 12px;">2</button>
-        <button class="btn btn-ghost" style="padding:7px 12px;">3</button>
-        <button class="btn btn-ghost" style="padding:7px 12px;">Next</button>
-      </div>
+      <span style="font-size:12.5px; color:var(--text-muted);" id="paginationInfo"></span>
+      <div style="display:flex; gap:6px;" id="paginationButtons"></div>
     </div>
   </div>
 
@@ -95,15 +96,22 @@
     <div class="modal">
       <div class="modal-head"><div class="modal-title">Expense detail</div><button class="modal-close" onclick="closeModal('expenseDetail')">✕</button></div>
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
-        <div class="txn-icon" style="background:rgba(176,80,63,0.12); width:44px; height:44px; font-size:18px;">🍔</div>
-        <div><div style="font-weight:700; font-size:15px;">Swiggy</div><div class="txn-cat">Food & Dining · 24 Jul, 8:42 PM</div></div>
+        <div class="txn-icon" id="detailIcon" style="background:rgba(248,113,113,0.12); width:44px; height:44px; font-size:18px;">🍔</div>
+        <div><div style="font-weight:700; font-size:15px;" id="detailMerchant">—</div><div class="txn-cat" id="detailMeta">—</div></div>
       </div>
-      <div class="field"><label>Amount</label><input value="₹340.00" readonly></div>
-      <div class="field"><label>Payment method</label><input value="UPI · PhonePe" readonly></div>
-      <div class="field"><label>Note</label><input value="Dinner with hostel roommates"></div>
+      <div class="field"><label>Amount (₹)</label><input type="number" min="0.01" step="0.01" id="detailAmount"></div>
+      <div class="field"><label>Payment method</label>
+        <select id="detailMethod">
+          <option value="upi">UPI</option><option value="cash">Cash</option>
+          <option value="debit_card">Debit Card</option><option value="credit_card">Credit Card</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Note</label><input id="detailNote"></div>
+      <div class="field-error" id="detailError"></div>
       <div class="modal-actions">
-        <button class="btn btn-danger" onclick="closeModal('expenseDetail'); showToast('Expense deleted','error')">Delete</button>
-        <button class="btn btn-primary" onclick="closeModal('expenseDetail'); showToast('Changes saved')">Save changes</button>
+        <button class="btn btn-danger" id="detailDeleteBtn" onclick="handleDeleteExpense()">Delete</button>
+        <button class="btn btn-primary" id="detailSaveBtn" onclick="handleUpdateExpense()">Save changes</button>
       </div>
     </div>
   </div>
@@ -111,13 +119,29 @@
   <div class="modal-overlay" id="addExpenseModal">
     <div class="modal">
       <div class="modal-head"><div class="modal-title">Add expense</div><button class="modal-close" onclick="closeModal('addExpenseModal')">✕</button></div>
-      <div class="field"><label>Amount (₹)</label><input type="number" placeholder="0.00"></div>
-      <div class="field"><label>Category</label><select><option>Food & Dining</option><option>Transport</option><option>Education</option><option>Shopping</option><option>Bills</option></select></div>
-      <div class="field"><label>Payment method</label><select><option>UPI</option><option>Cash</option><option>Debit Card</option><option>Credit Card</option></select></div>
-      <div class="field"><label>Date</label><input type="date"></div>
+
+      <button class="btn btn-ghost btn-block" id="scanReceiptBtn" onclick="document.getElementById('receiptFileInput').click()" style="margin-bottom:16px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        Scan a receipt to fill this in
+      </button>
+      <input type="file" id="receiptFileInput" accept=".png,.jpg,.jpeg" style="display:none;" onchange="handleReceiptFile(this.files)">
+      <div id="receiptScanStatus" style="display:none; font-size:12px; color:var(--text-muted); margin:-8px 0 14px; text-align:center;"></div>
+
+      <div class="field"><label>Amount (₹)</label><input type="number" id="expAmount" min="0.01" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Category</label><select id="expCategory"><option value="">Loading…</option></select></div>
+      <div class="field"><label>Merchant</label><input type="text" id="expMerchant" placeholder="e.g. Swiggy"></div>
+      <div class="field"><label>Payment method</label>
+        <select id="expPaymentMethod">
+          <option value="upi">UPI</option><option value="cash">Cash</option>
+          <option value="debit_card">Debit Card</option><option value="credit_card">Credit Card</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Date</label><input type="date" id="expDate"></div>
+      <div class="field-error" id="expError"></div>
       <div class="modal-actions">
         <button class="btn btn-ghost" onclick="closeModal('addExpenseModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="closeModal('addExpenseModal'); showToast('Expense added')">Save</button>
+        <button class="btn btn-primary" id="expSaveBtn" onclick="handleAddExpense()">Save</button>
       </div>
     </div>
   </div>
@@ -128,7 +152,234 @@
 
 </main>
 </div>
+<script src="js/api.js"></script>
 <script src="js/app.js"></script>
+<script>
+let expenseCategories = [];
+let currentPage = 1;
+const PAGE_SIZE = 10;
+let currentDetailExpenseId = null;
+let searchDebounce = null;
+
+function dateRangeToParams(rangeKey) {
+  const today = new Date();
+  const iso = d => d.toISOString().slice(0, 10);
+  if (rangeKey === 'this_month') {
+    return { dateFrom: iso(new Date(today.getFullYear(), today.getMonth(), 1)), dateTo: iso(today) };
+  }
+  if (rangeKey === 'last_month') {
+    const start = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    const end = new Date(today.getFullYear(), today.getMonth(), 0);
+    return { dateFrom: iso(start), dateTo: iso(end) };
+  }
+  if (rangeKey === 'last_3_months') {
+    return { dateFrom: iso(new Date(today.getFullYear(), today.getMonth() - 2, 1)), dateTo: iso(today) };
+  }
+  return {};
+}
+
+async function populateCategoryFilter() {
+  expenseCategories = await api.getCategories('expense');
+  const filterSelect = document.getElementById('filterCategory');
+  filterSelect.innerHTML = '<option value="">All categories</option>' +
+    expenseCategories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+  const modalSelect = document.getElementById('expCategory');
+  modalSelect.innerHTML = expenseCategories.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+}
+
+function renderPagination(total, page, pageSize) {
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  document.getElementById('paginationInfo').textContent =
+    total === 0 ? 'No transactions' : `Showing ${Math.min((page - 1) * pageSize + 1, total)}–${Math.min(page * pageSize, total)} of ${total} transactions`;
+
+  const container = document.getElementById('paginationButtons');
+  container.innerHTML = '';
+  const mkBtn = (label, targetPage, active = false, disabled = false) => {
+    const btn = document.createElement('button');
+    btn.className = active ? 'btn btn-primary' : 'btn btn-ghost';
+    btn.style.padding = '7px 12px';
+    btn.textContent = label;
+    btn.disabled = disabled;
+    btn.onclick = () => { currentPage = targetPage; loadExpenses(); };
+    return btn;
+  };
+  container.appendChild(mkBtn('Prev', page - 1, false, page <= 1));
+  const start = Math.max(1, page - 2);
+  const end = Math.min(totalPages, start + 4);
+  for (let p = start; p <= end; p++) container.appendChild(mkBtn(String(p), p, p === page));
+  container.appendChild(mkBtn('Next', page + 1, false, page >= totalPages));
+}
+
+function renderExpenseRows(items) {
+  const body = document.getElementById('expenseTableBody');
+  if (!items || items.length === 0) {
+    body.innerHTML = `<tr><td colspan="5"><div class="empty-state"><div class="es-icon">🧾</div><h3>No expenses found</h3><p>Try clearing filters, or add your first expense.</p></div></td></tr>`;
+    return;
+  }
+  body.innerHTML = items.map(e => `
+    <tr class="clickable" onclick="openExpenseDetail('${e.id}')">
+      <td><div class="txn-merchant"><div class="txn-icon" style="background:rgba(248,113,113,0.12);">${e.category ? e.category.icon : '💸'}</div>${e.merchant || (e.category ? e.category.name : 'Expense')}</div></td>
+      <td class="txn-cat">${e.category ? e.category.name : 'Uncategorized'}</td>
+      <td><span class="pill pill-upi">${e.payment_method.replace('_', ' ')}</span></td>
+      <td class="mono" style="color:var(--text-muted); font-size:12.5px;">${formatDateShort(e.expense_date)}</td>
+      <td style="text-align:right;" class="amt-neg">−${formatINR(e.amount)}</td>
+    </tr>`).join('');
+}
+
+let expenseCache = {};
+
+async function loadExpenses() {
+  const params = {
+    categoryId: document.getElementById('filterCategory').value || undefined,
+    paymentMethod: document.getElementById('filterMethod').value || undefined,
+    search: document.getElementById('searchInput').value || undefined,
+    page: currentPage,
+    pageSize: PAGE_SIZE,
+    ...dateRangeToParams(document.getElementById('filterRange').value),
+  };
+  const result = await api.getExpenses(params);
+  expenseCache = Object.fromEntries(result.items.map(e => [e.id, e]));
+  renderExpenseRows(result.items);
+  renderPagination(result.total, result.page, result.page_size);
+}
+
+function openExpenseDetail(id) {
+  const e = expenseCache[id];
+  if (!e) return;
+  currentDetailExpenseId = id;
+  document.getElementById('detailIcon').textContent = e.category ? e.category.icon : '💸';
+  document.getElementById('detailMerchant').textContent = e.merchant || (e.category ? e.category.name : 'Expense');
+  document.getElementById('detailMeta').textContent = `${e.category ? e.category.name : 'Uncategorized'} · ${formatDateShort(e.expense_date)}`;
+  document.getElementById('detailAmount').value = e.amount;
+  document.getElementById('detailMethod').value = e.payment_method;
+  document.getElementById('detailNote').value = e.note || '';
+  document.getElementById('detailError').style.display = 'none';
+  openModal('expenseDetail');
+}
+
+async function handleUpdateExpense() {
+  const errorEl = document.getElementById('detailError');
+  const btn = document.getElementById('detailSaveBtn');
+  btn.disabled = true;
+  try {
+    await api.updateExpense(currentDetailExpenseId, {
+      amount: document.getElementById('detailAmount').value,
+      paymentMethod: document.getElementById('detailMethod').value,
+      note: document.getElementById('detailNote').value,
+    });
+    closeModal('expenseDetail');
+    showToast('Changes saved');
+    await loadExpenses();
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not save changes.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function handleDeleteExpense() {
+  const btn = document.getElementById('detailDeleteBtn');
+  btn.disabled = true;
+  try {
+    await api.deleteExpense(currentDetailExpenseId);
+    closeModal('expenseDetail');
+    showToast('Expense deleted', 'error');
+    await loadExpenses();
+  } catch (err) {
+    showToast(err.message || 'Could not delete expense.', 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function handleReceiptFile(files) {
+  if (!files.length) return;
+  const file = files[0];
+  const statusEl = document.getElementById('receiptScanStatus');
+  const btn = document.getElementById('scanReceiptBtn');
+
+  statusEl.style.display = 'block';
+  statusEl.textContent = 'Reading receipt…';
+  btn.disabled = true;
+
+  try {
+    const result = await api.scanReceipt(file);
+    if (result.amount) document.getElementById('expAmount').value = result.amount;
+    if (result.merchant) document.getElementById('expMerchant').value = result.merchant;
+    if (result.date) document.getElementById('expDate').value = result.date;
+
+    const found = [result.merchant && 'merchant', result.amount && 'amount', result.date && 'date'].filter(Boolean);
+    statusEl.textContent = found.length
+      ? `Found ${found.join(', ')} — please review before saving.`
+      : "Couldn't confidently read this receipt — fill in the details manually.";
+  } catch (err) {
+    statusEl.textContent = err.message || 'Could not scan this receipt.';
+  } finally {
+    btn.disabled = false;
+    document.getElementById('receiptFileInput').value = '';
+  }
+}
+
+async function handleAddExpense() {
+  const errorEl = document.getElementById('expError');
+  const btn = document.getElementById('expSaveBtn');
+  errorEl.style.display = 'none';
+
+  const amount = document.getElementById('expAmount').value;
+  if (!amount || Number(amount) <= 0) {
+    errorEl.textContent = 'Enter a valid amount.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    await api.createExpense({
+      amount,
+      categoryId: document.getElementById('expCategory').value,
+      merchant: document.getElementById('expMerchant').value,
+      paymentMethod: document.getElementById('expPaymentMethod').value,
+      expenseDate: document.getElementById('expDate').value || new Date().toISOString().slice(0, 10),
+    });
+    closeModal('addExpenseModal');
+    showToast('Expense added');
+    document.getElementById('expAmount').value = '';
+    document.getElementById('expMerchant').value = '';
+    currentPage = 1;
+    await loadExpenses();
+  } catch (err) {
+    errorEl.textContent = err.message || 'Could not add expense.';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save';
+  }
+}
+
+document.getElementById('searchInput').addEventListener('input', () => {
+  clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => { currentPage = 1; loadExpenses(); }, 350);
+});
+['filterCategory', 'filterRange', 'filterMethod'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => { currentPage = 1; loadExpenses(); });
+});
+
+(async function init() {
+  const authed = await requireAuth();
+  if (!authed) return;
+
+  document.getElementById('expDate').valueAsDate = new Date();
+
+  try {
+    await populateCategoryFilter();
+    await loadExpenses();
+  } catch (err) {
+    showToast(err.message || 'Could not load expenses', 'error');
+  }
+})();
+</script>
 
 </body>
 </html>

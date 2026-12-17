@@ -16,15 +16,15 @@
       <div class="auth-quote">"The best budget isn't the strictest one — it's the one you actually <span>keep</span>."</div>
     </div>
     <div class="auth-stats">
-      <div><div class="auth-stat-num">₹13.8k</div><div class="auth-stat-label">avg. monthly saved</div></div>
-      <div><div class="auth-stat-num">2,400+</div><div class="auth-stat-label">students tracking</div></div>
-      <div><div class="auth-stat-num">AES-256</div><div class="auth-stat-label">vault encryption</div></div>
+      <div><div class="auth-stat-num"></div><div class="auth-stat-label"></div></div>
+      <div><div class="auth-stat-num"></div><div class="auth-stat-label"></div></div>
+      <div><div class="auth-stat-num"></div><div class="auth-stat-label"></div></div>
     </div>
   </div>
   <div class="auth-form-side">
     <div class="auth-card">
       <div class="auth-title">Verify your identity</div>
-      <div class="auth-sub">Enter the 6-digit code sent to r***a@example.com</div>
+      <div class="auth-sub" id="otpSubtext">Enter the 6-digit code sent to your email</div>
       <div class="otp-row" id="otpGroup">
         <input class="otp-box" maxlength="1" inputmode="numeric">
         <input class="otp-box" maxlength="1" inputmode="numeric">
@@ -33,14 +33,78 @@
         <input class="otp-box" maxlength="1" inputmode="numeric">
         <input class="otp-box" maxlength="1" inputmode="numeric">
       </div>
-      <button class="btn btn-primary btn-block btn-lg" onclick="location.href='reset-password.html'">Verify code</button>
-      <div class="resend-row" style="margin-top:16px;">Didn't get it? <button id="resendBtn" data-label="Resend code">Resend code</button></div>
+      <button class="btn btn-primary btn-block btn-lg" id="otpSubmitBtn" onclick="handleVerifyOtp()">Verify code</button>
+      <div class="resend-row" style="margin-top:16px;">Didn't get it? <button id="resendBtn" data-label="Resend code" onclick="handleResendOtp()">Resend code</button></div>
       <div class="auth-footer-link"><a href="login.html">← Back to sign in</a></div>
 
     </div>
   </div>
 </div>
 <script src="js/app.js"></script>
-<script>initOtpGroup('otpGroup'); initResendTimer('resendBtn', 30);</script>
+<script src="js/api.js"></script>
+<script>
+initOtpGroup('otpGroup');
+initResendTimer('resendBtn', 30);
+
+function getEmailFromQuery() {
+  return new URLSearchParams(window.location.search).get('email') || '';
+}
+
+function maskEmail(email) {
+  const [user, domain] = email.split('@');
+  if (!domain) return email;
+  const visible = user.slice(0, 1);
+  return `${visible}${'*'.repeat(Math.max(user.length - 1, 1))}@${domain}`;
+}
+
+const otpEmail = getEmailFromQuery();
+if (otpEmail) {
+  document.getElementById('otpSubtext').textContent = `Enter the 6-digit code sent to ${maskEmail(otpEmail)}`;
+}
+
+function collectOtpCode() {
+  return [...document.querySelectorAll('#otpGroup .otp-box')].map(b => b.value).join('');
+}
+
+async function handleVerifyOtp() {
+  const code = collectOtpCode();
+  const btn = document.getElementById('otpSubmitBtn');
+  if (!otpEmail) { showToast('Missing email — go back and register again', 'error'); return; }
+  if (code.length !== 6) { showToast('Enter the full 6-digit code', 'error'); return; }
+
+  btn.disabled = true;
+  const original = btn.textContent;
+  btn.textContent = 'Verifying…';
+  try {
+    await api.verifyOtp(otpEmail, code, 'email_verification');
+    showToast('Email verified');
+    setTimeout(() => location.href = 'login.html', 500);
+  } catch (err) {
+    if (err.code === 'INVALID_OTP') {
+      const remaining = err.data.attempts_remaining;
+      showToast(remaining != null ? `Incorrect code — ${remaining} attempt(s) left` : err.message, 'error');
+    } else if (err.code === 'OTP_EXPIRED') {
+      showToast('Code expired — request a new one', 'error');
+    } else if (err.code === 'OTP_MAX_ATTEMPTS') {
+      showToast('Too many attempts — request a new code', 'error');
+    } else {
+      showToast(err.message || 'Something went wrong', 'error');
+    }
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+}
+
+async function handleResendOtp() {
+  if (!otpEmail) { showToast('Missing email — go back and register again', 'error'); return; }
+  try {
+    await api.resendOtp(otpEmail, 'email_verification');
+    showToast('New code sent');
+    initResendTimer('resendBtn', 30);
+  } catch (err) {
+    showToast(err.message || 'Something went wrong', 'error');
+  }
+}
+</script>
 </body>
 </html>
